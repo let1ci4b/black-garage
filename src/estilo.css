@@ -251,8 +251,11 @@ html:not(.js) .abertura-lista,.reduzido .abertura-lista,.abertura-parada .abertu
 .servico:focus-visible{outline-offset:-2px}
 /* no foco do teclado, a foto aparece parada na coluna do tempo, à direita da linha */
 @media (pointer:fine) and (min-width:1024px){
+  .foto-fechada .servicos-cursor{visibility:hidden}
   .servico:focus-visible .servico-foto{display:block;position:absolute;z-index:4;left:calc(100% - var(--e2) - 200px - var(--e3) - 160px);top:50%;width:160px;height:200px;translate:0 -50%;pointer-events:none;box-shadow:0 18px 48px rgba(0,0,0,.5)}
   .servico:focus-visible .servico-tempo{visibility:hidden}
+  .foto-fechada .servico:focus-visible .servico-foto{display:none}
+  .foto-fechada .servico:focus-visible .servico-tempo{visibility:visible}
 }
 .servicos-cursor{position:fixed;left:0;top:0;z-index:30;width:280px;height:350px;pointer-events:none;opacity:0;border-radius:var(--r-card);border:1px solid var(--grafite-claro);overflow:hidden;background:var(--grafite)}
 .servicos-cursor img{width:100%;height:100%;object-fit:cover}
@@ -400,7 +403,7 @@ html:not(.js) .abertura-lista,.reduzido .abertura-lista,.abertura-parada .abertu
 .rodape{background:var(--preto);color:var(--prata);border-top:1px solid var(--grafite-claro);padding:var(--secao) var(--lateral) 88px} /* 88px: a última linha fica acima do botão de acessibilidade */
 .rodape>*{max-width:var(--max);margin-inline:auto}
 .rodape a{color:var(--prata)}
-.rodape-marca{container-type:inline-size;display:grid;gap:var(--e3);padding-bottom:var(--e8);border-bottom:1px solid var(--grafite-claro);overflow:hidden}
+.rodape-marca{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e3);padding-bottom:var(--e8);border-bottom:1px solid var(--grafite-claro);overflow:hidden}
 .rodape-simbolo{width:72px;height:auto}
 /* de borda a borda: em Michroma a palavra mede cerca de 11,6 em, então o tamanho é a largura da caixa (cqw, que já respeita o --max) ÷ 11,6. Nunca corta, nem com texto em 160% */
 .rodape-palavra{font-family:var(--f-titulo);font-weight:400;font-size:min(calc(132px * var(--fs,1)),calc((100cqw - 8px) / 11.6));line-height:.9;letter-spacing:.02em;color:var(--prata);white-space:nowrap}

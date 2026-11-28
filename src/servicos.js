@@ -3,6 +3,13 @@
 import { gsap } from 'gsap';
 
 export function iniciarServicos({ parado }) {
+  // WCAG 1.4.13: a foto que aparece no mouse ou no foco some com Esc, sem mexer o mouse nem o foco
+  const raiz = document.documentElement;
+  addEventListener('keydown', e => { if (e.key === 'Escape') raiz.classList.add('foto-fechada'); });
+  document.querySelectorAll('.servico').forEach(l => {
+    l.addEventListener('focus', () => raiz.classList.remove('foto-fechada'));
+    l.addEventListener('pointerenter', () => raiz.classList.remove('foto-fechada'));
+  });
   const caixa = document.querySelector('.servicos-cursor');
   if (!caixa || parado || !matchMedia('(pointer: fine)').matches) return;
   const img = document.createElement('img');

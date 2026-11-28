@@ -9,8 +9,9 @@ Site cinematográfico de uma página para um estúdio de estética automotiva: o
 
 [Ver o site](https://black-garage.pages.dev/) · [Declaração de acessibilidade](https://black-garage.pages.dev/acessibilidade) · [Privacidade](https://black-garage.pages.dev/privacidade)
 
-![Status: em revisão](https://img.shields.io/badge/status-em%20revis%C3%A3o-C9B38A)
-![WCAG 2.2 AA: axe sem violações](https://img.shields.io/badge/WCAG%202.2%20AA-axe%20sem%20viola%C3%A7%C3%B5es-1C1D20)
+![Status: no ar](https://img.shields.io/badge/status-no%20ar-C9B38A)
+![WCAG 2.2 AA: axe e WAVE sem erros](https://img.shields.io/badge/WCAG%202.2%20AA-axe%20e%20WAVE%20sem%20erros-1C1D20)
+![PageSpeed celular: 99](https://img.shields.io/badge/PageSpeed%20celular-99-2E3035)
 ![Vite, GSAP e Lenis](https://img.shields.io/badge/Vite%20%C2%B7%20GSAP%20%C2%B7%20Lenis-n%C3%ADvel%203-2E3035)
 
 </div>
@@ -33,7 +34,7 @@ Em cima, a versão com movimento reduzido. Embaixo, a mesma tela com animação,
 | **Cliente** | Black Garage (fictícia), São José (SC) |
 | **Tipo** | Site Cinematográfico, uma página (nível 3) |
 | **Público** | Donos de carro que procuram polimento, vitrificação, película de proteção e higienização |
-| **Versão** | 1.0 · novembro de 2026 |
+| **Versão** | 1.1 · novembro de 2026 |
 | **Feito por** | [Letícia Beatriz](https://portfolio-85x.pages.dev/) |
 
 ## Destaques
@@ -53,21 +54,22 @@ Em cima, a versão com movimento reduzido. Embaixo, a mesma tela com animação,
 
 ## Qualidade
 
-Testes rodados em 28/11/2026, no site gerado pelo `npm run build`.
+Testes da etapa de entrega, em 28/11/2026: no site gerado pelo `npm run build` e no endereço publicado.
 
 | Teste | Resultado |
 |---|---|
-| `npm run build` | sem erros |
-| html-validate | 0 erros nas 4 páginas |
-| axe-core (WCAG 2.2 AA), 390 px | 0 violações nas 4 páginas, com e sem movimento reduzido |
-| axe-core (WCAG 2.2 AA), 1440 px | 0 violações nas 4 páginas, com e sem movimento reduzido |
-| Lighthouse no celular | ainda não medido (medir com o site no ar) |
-| Peso da primeira carga | 0,18 MB em 390 e 1440 px; os quadros da abertura vêm depois do carregamento: 1,84 MB no celular, 4,89 MB no computador |
-| Estabilidade (CLS) | 0,000 no celular e 0,001 no computador |
-| Texto em 160% | nada sai da tela em 390 e 1440 px |
-| Teclado | o primeiro foco é "Pular a abertura" |
-| Movimento reduzido | testado pelo aparelho e pelo menu ("Parar animações"); nada se mexe sozinho |
-| Leitor de tela | ainda não testado |
+| PageSpeed Insights no celular (site no ar) | Desempenho 99 · Acessibilidade 100 · Boas práticas 100 · SEO 69* (LCP 1,7 s, TBT 0 ms, CLS 0) |
+| PageSpeed Insights no computador (site no ar) | 100 · 100 · 100 · 69* (LCP 0,5 s, CLS 0) |
+| WAVE (site no ar) | 0 erros e 0 erros de contraste nas 3 páginas (início, Declaração, Privacidade) |
+| Validador W3C (Nu/vnu) e html-validate | 0 erros nas 4 páginas |
+| axe-core (WCAG 2.2 AA) | 0 violações nas 4 páginas, em 390 e 1440 px, com e sem movimento reduzido |
+| Contraste do texto sobre o carro | 7,1:1 no pior quadro (o mais claro), em 390, 1280, 1440 e 1920 px |
+| Peso | primeira carga 0,29 MB; os quadros da abertura chegam depois: 2,0 MB no celular, 5,1 MB no computador |
+| Texto em 160% e zoom de 200% | nada sai da tela em 320, 390 e 1440 px |
+| Teclado | o primeiro foco é "Pular a abertura", que leva ao conteúdo; foco sempre visível, nunca atrás da barra |
+| Movimento reduzido | pelo aparelho e pelo menu ("Parar animações"): nenhuma animação rodando |
+
+\* SEO 69 só porque as páginas estão com `noindex` (fora do Google) enquanto o exemplo está em revisão. Sem o `noindex`, o item que falha some.
 
 ## Tecnologias
 
