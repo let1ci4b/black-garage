@@ -1,0 +1,463 @@
+/* Black Garage — estética automotiva · exemplo fictício de portfólio (Letícia Beatriz)
+   Partiu do site-modelo (02_PADROES\SITES\site-modelo). Site Cinematográfico, nível 3.
+   Regras: cores só por variável; layout em CSS Grid (flexbox só dentro de componentes pequenos);
+   todo tamanho de letra usa var(--fs) por causa do menu de acessibilidade; animar só transform, opacity,
+   clip-path e stroke-dashoffset. */
+
+/* ---------- 1. MARCA DO CLIENTE ---------- */
+/* marca v3: Michroma (só peso 400) nos títulos e números; Montserrat no texto */
+@font-face{font-family:"Michroma";src:url(/fontes/michroma-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(/fontes/montserrat-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(/fontes/montserrat-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(/fontes/montserrat-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+/* reservas com a largura das fontes da marca (Arial ajustada): enquanto as fontes chegam, nada muda de lugar (CLS) */
+@font-face{font-family:"Montserrat reserva";src:local("Arial");size-adjust:113%;ascent-override:85%;descent-override:22%;line-gap-override:0%}
+@font-face{font-family:"Michroma reserva";src:local("Arial");size-adjust:134%;ascent-override:80%;descent-override:20%;line-gap-override:0%}
+:root{
+  /* cores (contrastes conferidos, WCAG 2.2) */
+  --preto:#0B0B0C;          /* fundo 60% */
+  --grafite:#1C1D20;        /* faixas e cartões 30% */
+  --grafite-claro:#2E3035;  /* SÓ decorativa: linhas, bordas, grade. Nunca texto */
+  --prata:#E6E7E9;          /* texto: 16:1 preto · 14,6:1 grafite */
+  --metal:#A9ADB3;          /* texto 2: 8,6:1 preto · 7,4:1 grafite */
+  --champanhe:#C9B38A;      /* destaque 10%: 9,6:1 preto · 8,3:1 grafite */
+  --champanhe-hover:#DCCBA6;/* hover do botão */
+  --sobre-champanhe:#0B0B0C;/* texto do botão: 9,6:1 */
+  --champanhe-escuro:#6E5A38;/* só sobre fundo claro (5,3:1 sobre prata) */
+  --veu:rgba(11,11,12,.78); /* painel atrás de texto sobre imagem */
+  /* fontes (arquivos em /fontes, woff2, licença OFL) */
+  --f-titulo:"Michroma","Michroma reserva",Arial,sans-serif;  /* 400 (a Michroma só tem esse peso; é muito larga: não aumentar sem medir) */
+  --f-texto:"Montserrat","Montserrat reserva",system-ui,-apple-system,"Segoe UI",sans-serif; /* 400 500 700 */
+  /* espaços (escala de 8) */
+  --e1:8px;--e2:16px;--e3:24px;--e4:32px;--e5:40px;--e6:48px;--e8:64px;--e12:96px;
+  --secao:clamp(80px,10vw,144px);  /* espaço vertical entre seções */
+  --respiro:clamp(48px,6vw,88px);  /* entre o cabeçalho de uma seção e o conteúdo dela */
+  --f-num:calc(clamp(12px,.9vw,13px) * var(--fs,1)); /* números: Michroma 12–13 px */
+  --lateral:clamp(24px,5vw,80px);  /* margem lateral */
+  --max:1240px;                    /* largura máxima do conteúdo */
+  /* raios: quase retos, como peça usinada */
+  --r-sm:2px;--r-card:4px;
+  --topo:72px;                     /* altura da barra de navegação */
+  --linha:1px;                     /* espessura das linhas de cota */
+}
+/* Alto contraste do menu: versões mais fortes das mesmas cores */
+html.contraste{--preto:#000000;--grafite:#000000;--grafite-claro:#8A8F96;--prata:#FFFFFF;--metal:#E6E7E9;--champanhe:#E3D2AE;--champanhe-hover:#F0E4C8;--veu:rgba(0,0,0,.92)}
+
+/* ---------- 2. MEDIDAS E NOMES DO MODELO (padrão) ---------- */
+:root{
+  /* nomes que o modelo e o menu de acessibilidade usam, ligados às cores da marca */
+  --fundo:var(--preto);--fundo-2:var(--grafite);--texto:var(--prata);--texto-suave:var(--metal);
+  --destaque:var(--champanhe);--destaque-escura:var(--champanhe-hover);--sobre-destaque:var(--sobre-champanhe);--destaque-claro:var(--champanhe);
+  --r-botao:var(--r-sm);--r-foto:var(--r-card);
+  /* cores do menu de acessibilidade: botão champanhe com ícone preto, painel grafite */
+  --roxo:var(--champanhe);--roxo-hover:var(--champanhe-hover);--noite:var(--grafite);--creme:var(--prata);
+  --lilas:var(--champanhe);--lilas-claro:var(--metal);--fio-claro:rgba(230,231,233,.22);
+}
+html.contraste{--fio-claro:rgba(255,255,255,.55)}
+
+/* ---------- 3. BASE ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--topo) + 16px);-webkit-text-size-adjust:100%;background:var(--preto)}
+body{margin:0;background:var(--preto);color:var(--prata);font:400 calc(clamp(16px,1.2vw,17px) * var(--fs,1))/1.7 var(--f-texto);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure,blockquote,dl,dd,ol,ul{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--prata)}
+:focus-visible{outline:2px solid var(--champanhe);outline-offset:3px}
+#conteudo:focus{outline:none}
+.sr,.visualmente-oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+p+p{margin-top:var(--e2)}
+h1,h2,h3,p,li,dt,dd,summary,address{overflow-wrap:break-word}
+address{font-style:normal}
+
+/* tipografia */
+.sobretitulo{font:500 calc(clamp(12px,.95vw,13px) * var(--fs,1))/1.4 var(--f-texto);letter-spacing:.28em;text-transform:uppercase;color:var(--champanhe)}
+/* A Michroma é larga: cada título usa o tamanho do spec, mas nunca passa da largura do bloco onde está
+   (unidade cqi). Palavras mais longas, medidas na fonte: DIFERENÇA 8,7 em (h1), AVALIAÇÃO. 9,2 em (h2),
+   VITRIFICAÇÃO? 11,6 em (h3). Assim nenhuma palavra é cortada no meio, nem com texto em 160%. */
+.abertura-texto,.abertura-final,.cabecalho,.historia-texto,.duvidas-cabeca,.duvidas-lista,.agende-conteudo,.pagina,.servico,.etapa,.valores,.abertura-lista li{container-type:inline-size}
+.h1{font:400 min(calc(clamp(28px,3.3vw,46px) * var(--fs,1)),calc(100cqi / 8.9))/1.15 var(--f-titulo);letter-spacing:.05em;text-transform:uppercase;color:var(--prata)}
+.h2{font:400 min(calc(clamp(22px,2.6vw,40px) * var(--fs,1)),calc(100cqi / 9.4))/1.2 var(--f-titulo);letter-spacing:.05em;text-transform:uppercase;color:var(--prata)}
+.h3{font:400 min(calc(clamp(16px,1.35vw,20px) * var(--fs,1)),calc(100cqi / 11.8))/1.3 var(--f-titulo);letter-spacing:.06em;text-transform:uppercase;color:var(--prata)}
+.numero,.etiqueta-num,.servico-num,.etapa-num,.valor-num,.regua-marca,.abertura-lista-num{font-family:var(--f-titulo);font-weight:400;font-size:var(--f-num);letter-spacing:.18em}
+.numero{line-height:1;color:var(--champanhe)}
+@media (max-width:767px){.h1{font-size:min(calc(clamp(24px,8.4vw,34px) * var(--fs,1)),calc(100cqi / 8.9))}}
+.nota{font-size:calc(15px * var(--fs,1));line-height:1.5;color:var(--metal)}
+
+/* botões e links (área de toque mínima de 44px) */
+.botao{display:inline-grid;grid-auto-flow:column;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:var(--r-sm);background:var(--champanhe);color:var(--sobre-champanhe);font:700 calc(13px * var(--fs,1))/1.1 var(--f-texto);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;text-align:center;transition:background-color .25s,transform .1s}
+.botao:hover{background:var(--champanhe-hover)}
+.botao:focus-visible{outline:2px solid var(--prata);outline-offset:3px}
+.botao:active{transform:scale(.98)}
+.botao .seta{display:inline-block;opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s;margin-right:-6px}
+.botao:hover .seta,.botao:focus-visible .seta{opacity:1;transform:none}
+.botao-sec{display:inline-grid;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:1px solid var(--champanhe);border-radius:var(--r-sm);background:transparent;color:var(--prata);font:700 calc(13px * var(--fs,1))/1.1 var(--f-texto);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background-color .25s}
+.botao-sec:hover{background:rgba(201,179,138,.12)}
+.botao-sec:active{transform:scale(.98)}
+.botao-pequeno{min-height:44px;padding:0 18px}
+.link{color:var(--prata);text-decoration:underline;text-decoration-color:var(--champanhe);text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-thickness .2s}
+.link:hover{text-decoration-thickness:2px}
+.pular{position:absolute;left:16px;top:-80px;z-index:80;display:grid;align-items:center;min-height:44px;padding:0 18px;background:var(--champanhe);color:var(--preto);border-radius:var(--r-sm);font-weight:700;text-decoration:none}
+.pular:focus{top:16px}
+.pular:focus-visible{outline-color:var(--prata)}
+
+/* fotos: fundo reservado enquanto carregam (sem salto) */
+img[loading="lazy"]{background:var(--grafite)}
+
+/* cota: linha de 1 px com marca nas pontas (valores e régua) */
+.cota{display:block;height:var(--linha);background:var(--grafite-claro);position:relative;transform-origin:left center}
+.cota::before,.cota::after{content:"";position:absolute;top:-4px;width:var(--linha);height:9px;background:var(--grafite-claro)}
+.cota::before{left:0}.cota::after{right:0}
+
+/* cabeçalho de seção: grid de 12 colunas */
+.cabecalho{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--e3);row-gap:var(--e3);align-items:start}
+.cabecalho .sobretitulo{grid-column:1 / 4;padding-top:.9em}
+.cabecalho .h2{grid-column:4 / 13}
+.cabecalho-texto{grid-column:4 / 11;color:var(--metal);max-width:60ch}
+@media (max-width:767px){.cabecalho{grid-template-columns:minmax(0,1fr);row-gap:var(--e2)}.cabecalho>*{grid-column:1 / -1!important;padding-top:0!important}}
+
+/* ---------- 4. TOPO (barra fixa que some ao descer) ---------- */
+.topo{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--topo);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--e4);padding:0 var(--lateral);background:transparent;border-bottom:1px solid transparent;transition:transform .35s cubic-bezier(.33,1,.68,1),background-color .3s,border-color .3s}
+.topo.solida{background:rgba(11,11,12,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:var(--grafite-claro)}
+html.contraste .topo.solida{background:var(--preto)}
+.topo.escondido{transform:translateY(-100%)}
+.topo:focus-within{transform:none}
+.topo-logo{display:grid;grid-auto-flow:column;align-items:center;gap:10px;min-height:44px;color:var(--prata);text-decoration:none}
+.topo-logo-grande{height:32px;width:auto;max-width:none}
+.topo-logo-simbolo{height:28px;width:auto;max-width:none}
+.topo-logo-simbolo,.topo-logo-texto{display:none}
+.topo-logo-texto{font:400 calc(13px * var(--fs,1))/1 var(--f-titulo);letter-spacing:.06em;white-space:nowrap}
+/* celular: símbolo de 28 px + BLACK GARAGE em Michroma 13 px; o texto usa o espaço que sobra ao lado do botão (13 px a partir de ~390 px) */
+@media (max-width:767px){
+  .topo{grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:0 16px}
+  .topo-logo{container-type:inline-size;justify-self:stretch;justify-content:start;gap:8px}
+  .topo-logo-grande{display:none}
+  .topo-logo-simbolo,.topo-logo-texto{display:block}
+  .topo-logo-texto{font-size:min(calc(13px * var(--fs,1)),calc((100cqi - 80px) / 12.4));overflow:hidden}
+  .topo .botao-pequeno{padding:0 12px}
+}
+.topo-nav ul{display:grid;grid-auto-flow:column;gap:var(--e4);justify-content:end}
+.topo-nav a{display:inline-block;padding:12px 0;white-space:nowrap;font-size:calc(15px * var(--fs,1));line-height:1.3;color:var(--metal);text-decoration:none;background:linear-gradient(var(--champanhe),var(--champanhe)) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .3s,color .2s}
+.topo-nav a:hover,.topo-nav a:focus-visible{color:var(--prata);background-size:100% 1px}
+@media (max-width:1023px){.topo-nav{display:none}.topo{grid-template-columns:minmax(0,1fr) auto}.topo .botao-sec{justify-self:end}}
+@media (max-width:1279px) and (min-width:1024px){.topo{column-gap:var(--e3)}.topo-nav ul{gap:var(--e2)}}
+
+/* ---------- 5. SEÇÕES ---------- */
+
+/* 5.1 ABERTURA — o carro que se abre */
+.abertura{--k:min(1px, calc(100vw / 1440));--h-foto:100svh;position:relative;height:320vh;background:var(--preto)}
+.abertura-palco{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:var(--lateral) minmax(0,min(30vw,420px)) 1fr;grid-template-rows:minmax(0,1fr)}
+/* a caixa do carro tem a proporção do quadro e cobre o palco (object-fit: cover, object-position 62% 50%) */
+/* em telas mais quadradas (4:3), o recorte anda um pouco para a esquerda para o para-choque (92%) continuar na tela */
+.carro{position:absolute;top:calc(var(--h-foto) / 2);left:min(calc((100% - max(100%, var(--h-foto) * 16 / 9)) * .62),calc(100% - max(100%, var(--h-foto) * 16 / 9) * .95));width:max(100%, var(--h-foto) * 16 / 9);aspect-ratio:16 / 9;translate:0 -50%}
+.carro-reserva,.carro-parado,.carro-canvas{position:absolute;inset:0;width:100%;height:100%}
+.carro-parado{display:none}
+/* véu de leitura: 85% em toda a coluna do texto e some depois dela (medido no quadro mais claro, d095: o véu só até 42% deixava reflexos do carro a 1,3:1 na borda do texto) */
+.abertura-veu{position:absolute;left:0;right:0;top:0;height:var(--h-foto);z-index:1;background:linear-gradient(90deg,rgba(11,11,12,.85) 0,rgba(11,11,12,.85) calc(var(--lateral) + min(30vw,420px) + 16px),rgba(11,11,12,0) calc(var(--lateral) + min(30vw,420px) + 16px + 14vw));pointer-events:none}
+.abertura-texto,.abertura-final{position:relative;z-index:2;grid-column:2;grid-row:1;align-self:center;margin-top:4svh;display:grid;gap:var(--e3);justify-items:start}
+.abertura-corpo{color:var(--metal);max-width:34ch}
+.abertura-final{opacity:0;visibility:hidden}
+/* no computador, o bloco final fica no terço de baixo, para não encostar na etiqueta 06 (que sobe à esquerda do banco) */
+@media (min-width:768px){.abertura-final{align-self:end;margin:0 0 max(64px,11svh)}}
+.abertura-final .h2{max-width:12ch}
+
+/* etiquetas: ponto + linha de cota + caixa */
+.etiqueta{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);z-index:2;width:0;height:0}
+.js .etiqueta{left:0;top:0;opacity:0}
+/* posição de cada parte no quadro d095 (versão sem JavaScript) e deslocamento da caixa (dx, dy), da tabela do PROMPT */
+.etiqueta[data-n="1"]{--x:63;--y:67;--dx:-150;--dy:70;--ay:0%}
+.etiqueta[data-n="2"]{--x:67;--y:52;--dx:-170;--dy:-90;--ay:-100%}
+.etiqueta[data-n="3"]{--x:52;--y:34;--dx:-160;--dy:-80;--ay:-100%}
+.etiqueta[data-n="4"]{--x:92;--y:72;--dx:-190;--dy:80;--ay:0%}
+.etiqueta[data-n="5"]{--x:82;--y:51;--dx:-220;--dy:-110;--ay:-100%}
+.etiqueta[data-n="6"]{--x:50;--y:52;--dx:-190;--dy:-120;--ay:-100%}
+.etiqueta-ponto{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--champanhe);box-shadow:0 0 0 2px var(--prata),0 0 0 6px rgba(201,179,138,.18)}
+.etiqueta-linha{position:absolute;left:0;top:0;overflow:visible}
+.etiqueta-linha line{stroke:var(--champanhe);stroke-width:var(--linha);stroke-dasharray:1;stroke-dashoffset:0}
+.etiqueta-ancora{position:absolute;left:0;top:0;transform:translate(calc(var(--dx) * var(--k)),calc(var(--dy) * var(--k))) translate(-100%,var(--ay))}
+.etiqueta-caixa{display:grid;gap:2px;padding:8px 12px;background:var(--veu);border:1px solid var(--grafite-claro);border-radius:var(--r-sm);white-space:nowrap}
+.etiqueta-num{line-height:1.4;text-transform:uppercase;color:var(--champanhe)}
+.etiqueta-servico{font:500 calc(15px * var(--fs,1))/1.35 var(--f-texto);color:var(--prata)}
+.cartao-etiqueta{display:none}
+.abertura-carga{position:absolute;left:0;right:0;bottom:0;z-index:3;height:2px;pointer-events:none}
+.abertura-carga span{display:block;height:100%;background:var(--champanhe);transform:scaleX(0);transform-origin:left center;transition:transform .3s,opacity .4s}
+.abertura-carga.pronta span{opacity:0}
+
+/* celular: texto em cima, carro no meio, etiqueta ativa embaixo */
+@media (max-width:767px){
+  .abertura{height:240vh}
+  /* o palco cresce com o conteúdo; se ficar mais alto que a tela (texto em 160%), o JS o prende pela base (top negativo) */
+  .abertura-palco{height:auto;min-height:100svh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:space-between;padding:calc(var(--topo) + 16px) var(--lateral) var(--e3);row-gap:var(--e2)}
+  .abertura-texto,.abertura-final{grid-column:1;grid-row:1;align-self:start;margin-top:0;gap:var(--e2)}
+  .abertura-texto .botao,.abertura-final .botao{width:100%}
+  .abertura-corpo{font-size:calc(15px * var(--fs,1))}
+  /* 137vw de largura: mostra de 25% a 98% do quadro */
+  .carro{position:relative;grid-row:2;align-self:center;top:auto;left:auto;width:137vw;max-width:none;translate:-25% 0;margin-left:calc(-1 * var(--lateral))}
+  .abertura-veu{display:none}
+  .etiqueta-linha,.etiqueta-ancora{display:none}
+  .cartao-etiqueta{display:grid;gap:2px;grid-row:3;position:relative;z-index:2;padding:16px;background:var(--veu);border:1px solid var(--grafite-claro);border-radius:var(--r-sm);min-height:calc((13px * 1.4 + 15px * 1.35) * var(--fs,1) + 36px);align-content:center;transition:opacity .25s}
+  .cartao-etiqueta.vazio{opacity:0}
+}
+
+/* versão parada: movimento reduzido, "Parar animações", conexão lenta ou sem JavaScript.
+   Computador: a primeira tela igual à da animação (carro aberto cobrindo a tela, véu e o mesmo texto à esquerda),
+   marcadores numerados sobre o carro e, logo abaixo da foto, a "ficha técnica" com as 6 partes (a mesma <ol>).
+   Um título e um botão só: o bloco final fica escondido. */
+html:not(.js) .abertura,.reduzido .abertura,.abertura-parada .abertura{--h-foto:max(100svh,640px);height:auto}
+html:not(.js) .abertura-palco,.reduzido .abertura-palco,.abertura-parada .abertura-palco{position:relative;top:auto!important;height:auto;min-height:0;grid-template-rows:var(--h-foto) auto}
+html:not(.js) .abertura-texto,.reduzido .abertura-texto,.abertura-parada .abertura-texto{grid-row:1}
+html:not(.js) .abertura-final,.reduzido .abertura-final,.abertura-parada .abertura-final{display:none}
+html:not(.js) .carro-reserva,.reduzido .carro-reserva,.abertura-parada .carro-reserva{display:none}
+html:not(.js) .carro-parado,.reduzido .carro-parado,.abertura-parada .carro-parado{display:block}
+html:not(.js) .carro-canvas,.reduzido .carro-canvas,.abertura-parada .carro-canvas,html:not(.js) .abertura-carga,.reduzido .abertura-carga,.abertura-parada .abertura-carga,html:not(.js) .cartao-etiqueta,.reduzido .cartao-etiqueta,.abertura-parada .cartao-etiqueta,
+html:not(.js) .etiqueta-ponto,.reduzido .etiqueta-ponto,.abertura-parada .etiqueta-ponto,html:not(.js) .etiqueta-linha,.reduzido .etiqueta-linha,.abertura-parada .etiqueta-linha,html:not(.js) .etiqueta-ancora,.reduzido .etiqueta-ancora,.abertura-parada .etiqueta-ancora{display:none}
+.reduzido .etiqueta,.abertura-parada .etiqueta{opacity:1}
+/* marcador numerado: círculo de 28 px, borda champanhe, número em Michroma 11 px */
+html:not(.js) .etiqueta::after,.reduzido .etiqueta::after,.abertura-parada .etiqueta::after{content:"0" attr(data-n);position:absolute;left:-14px;top:-14px;width:28px;height:28px;box-sizing:border-box;display:grid;place-items:center;border:1px solid var(--champanhe);border-radius:50%;background:rgba(11,11,12,.8);font:400 calc(11px * var(--fs,1))/1 var(--f-titulo);letter-spacing:0;color:var(--champanhe)}
+/* ficha técnica: a lista das 6 partes aparece logo abaixo da foto */
+html:not(.js) .abertura-lista,.reduzido .abertura-lista,.abertura-parada .abertura-lista{position:static!important;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;grid-column:1 / -1;grid-row:2;z-index:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--e3);padding:clamp(32px,4vw,48px) var(--lateral);background:var(--preto);border-top:1px solid var(--grafite-claro)}
+.abertura-lista li{display:grid;gap:6px;align-content:start}
+.abertura-lista-num{display:block;line-height:1.2;color:var(--champanhe)}
+.abertura-lista-parte{display:block;font:400 min(calc(13px * var(--fs,1)),calc(100cqi / 11.2))/1.4 var(--f-titulo);letter-spacing:.04em;text-transform:uppercase;color:var(--prata)}
+.abertura-lista-servico{display:block;font-size:calc(15px * var(--fs,1));line-height:1.5;color:var(--metal)}
+@media (min-width:768px) and (max-width:1023px){html:not(.js) .abertura-lista,.reduzido .abertura-lista,.abertura-parada .abertura-lista{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){
+  /* celular: título, texto e botão em cima; o carro aberto em 16:9 (o mesmo corte de 137vw) com marcadores de 24 px; a ficha embaixo, em 2 colunas */
+  html:not(.js) .abertura-palco,.reduzido .abertura-palco,.abertura-parada .abertura-palco{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;padding:calc(var(--topo) + 16px) 0 0;row-gap:var(--e4)}
+  html:not(.js) .abertura-texto,.reduzido .abertura-texto,.abertura-parada .abertura-texto{grid-row:1;padding:0 var(--lateral)}
+  html:not(.js) .carro,.reduzido .carro,.abertura-parada .carro{grid-row:2;margin-left:0}
+  html:not(.js) .etiqueta::after,.reduzido .etiqueta::after,.abertura-parada .etiqueta::after{left:-12px;top:-12px;width:24px;height:24px;font-size:calc(10px * var(--fs,1))}
+  html:not(.js) .abertura-lista,.reduzido .abertura-lista,.abertura-parada .abertura-lista{grid-row:3;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(7.5rem * var(--fs,1))),1fr));gap:var(--e2)} /* 2 colunas; 1 só se o texto grande não couber */
+}
+
+/* 5.2 SERVIÇOS — ficha de serviços */
+.servicos,.historia,.duvidas{padding:var(--secao) max(var(--lateral),calc((100% - var(--max)) / 2))}
+.servicos{background:var(--preto);position:relative}
+.servicos-lista{margin-top:var(--respiro);border-bottom:1px solid var(--grafite-claro)}
+.servicos-lista li{border-top:1px solid var(--grafite-claro)}
+.servico{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr) 160px 200px;align-items:center;column-gap:var(--e3);min-height:88px;padding:var(--e2) var(--e2);color:var(--prata);text-decoration:none;transition:background-color .3s}
+.servico-foto{display:none;aspect-ratio:4 / 5;object-fit:cover;border-radius:var(--r-card);border:1px solid var(--grafite-claro)}
+.servico-num{line-height:1;color:var(--champanhe)}
+.servico-nome{transition:transform .35s cubic-bezier(.165,.84,.44,1)}
+.servico-tempo{font-size:calc(15px * var(--fs,1));line-height:1.4;color:var(--metal)}
+.servico-preco{justify-self:end;text-align:right;font:500 calc(18px * var(--fs,1))/1.3 var(--f-texto);color:var(--prata);white-space:nowrap}
+.servico-apartir{font-size:calc(15px * var(--fs,1));color:var(--metal);font-weight:400}
+.servico-preco .seta{display:inline-block;margin-right:10px;font-size:calc(16px * var(--fs,1));color:var(--champanhe);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+@media (pointer:fine){
+  .servico:hover,.servico:focus-visible{background:var(--grafite)}
+  .servico:hover .servico-nome,.servico:focus-visible .servico-nome{transform:translateX(12px)}
+  .servico:hover .seta,.servico:focus-visible .seta{opacity:1;transform:none}
+}
+.servico:focus-visible{outline-offset:-2px}
+/* no foco do teclado, a foto aparece parada na coluna do tempo, à direita da linha */
+@media (pointer:fine) and (min-width:1024px){
+  .servico:focus-visible .servico-foto{display:block;position:absolute;z-index:4;left:calc(100% - var(--e2) - 200px - var(--e3) - 160px);top:50%;width:160px;height:200px;translate:0 -50%;pointer-events:none;box-shadow:0 18px 48px rgba(0,0,0,.5)}
+  .servico:focus-visible .servico-tempo{visibility:hidden}
+}
+.servicos-cursor{position:fixed;left:0;top:0;z-index:30;width:280px;height:350px;pointer-events:none;opacity:0;border-radius:var(--r-card);border:1px solid var(--grafite-claro);overflow:hidden;background:var(--grafite)}
+.servicos-cursor img{width:100%;height:100%;object-fit:cover}
+.servicos-rodape{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--e3);margin-top:var(--e5)}
+/* celular: miniatura 64 × 80 | número + nome | tempo · preço */
+.servico-info{display:contents}
+@media (max-width:767px){
+  .servico{grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"foto num" "foto nome" "foto info";align-content:center;column-gap:var(--e2);row-gap:6px;min-height:96px;padding:var(--e2) 0}
+  .servico-foto{display:block;grid-area:foto;width:64px;height:80px;align-self:center;grid-row:1 / -1}
+  .servico-num{grid-area:num}
+  .servico-nome{grid-area:nome;font-size:min(calc(clamp(16px,1.35vw,20px) * var(--fs,1)),calc((100cqi - 80px) / 11.2))}
+  .servico-info{grid-area:info;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.4em;row-gap:2px}
+  .servico-tempo::after{content:" ·";color:var(--metal)}
+  .servico-preco{justify-self:start;text-align:left;font-size:calc(16px * var(--fs,1));white-space:normal}
+  .servico-preco .seta{display:none}
+  .servicos-rodape{grid-template-columns:minmax(0,1fr)}
+  .servicos-rodape .botao{width:100%}
+}
+/* movimento reduzido: sem foto seguindo; miniatura fixa em todas as larguras */
+@media (min-width:768px){
+  .reduzido .servico{grid-template-columns:64px 72px minmax(0,1fr) 160px 200px}
+  .reduzido .servico-foto,.reduzido .servico:focus-visible .servico-foto{display:block;position:static;width:64px;height:80px;translate:none;box-shadow:none}
+  .reduzido .servico:focus-visible .servico-tempo{visibility:visible}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .servico{grid-template-columns:56px minmax(0,1fr) 120px 170px}
+  .reduzido .servico{grid-template-columns:64px 48px minmax(0,1fr) 120px 170px}
+}
+
+/* 5.3 COMO TRABALHAMOS — régua de cotas */
+.etapas{background:var(--grafite)}
+/* o cabeçalho fica fora do palco fixo, com o respiro embaixo */
+.etapas>.cabecalho{padding:var(--secao) max(var(--lateral),calc((100% - var(--max)) / 2)) var(--respiro)}
+.etapas-trilha{padding:0 max(var(--lateral),calc((100% - var(--max)) / 2)) var(--secao)}
+/* celular e versão parada: 24 px entre a foto e o número; 48 px entre uma etapa e a próxima */
+.etapas-lista{display:grid;gap:var(--e6)}
+.etapa{display:grid;gap:var(--e3)}
+.etapa-quadro{aspect-ratio:4 / 5;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--grafite-claro);background:var(--preto)}
+.etapa-quadro img{width:100%;height:100%;object-fit:cover}
+.etapa-texto{display:grid;gap:var(--e1)}
+.etapa-num{line-height:1;color:var(--champanhe)}
+.etapa-frase{color:var(--metal);max-width:40ch}
+.regua{display:none}
+@media (min-width:768px){.etapas-lista{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--e4);row-gap:var(--e6)}}
+/* computador com movimento: faixa horizontal presa ao palco, régua embaixo */
+@media (min-width:1024px){
+  html.js:not(.reduzido) .etapas-trilha{height:300vh;padding:0} /* 4 quadros maiores que a tela: a faixa sempre anda (28/11) */
+  html.js:not(.reduzido) .etapas-palco{position:sticky;top:0;height:100svh;overflow:hidden}
+  /* o palco começa abaixo da barra (+32 px); os quadros ficam centrados na altura que sobra, com 32 px livres até a frase e a régua */
+  html.js:not(.reduzido) .etapas-lista{position:absolute;inset:0;display:grid;grid-auto-flow:column;grid-auto-columns:min(34vw,calc((100svh - var(--topo) - 32px - 248px) * .8));grid-template-columns:none;column-gap:40px;align-content:center;padding:calc(var(--topo) + 32px) var(--lateral) 248px}
+  html.js:not(.reduzido) .etapa{display:block}
+  html.js:not(.reduzido) .etapa-quadro{will-change:transform}
+  /* a frase da etapa ativa fica sobre a régua, à esquerda; número e nome ficam para leitura */
+  html.js:not(.reduzido) .etapa-texto{position:absolute;left:var(--lateral);bottom:calc(112px + 32px);max-width:40ch;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+  html.js:not(.reduzido) .etapa.ativa .etapa-texto{opacity:1;visibility:visible;transition:opacity .25s}
+  html.js:not(.reduzido) .etapa-num,html.js:not(.reduzido) .etapa-nome{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  html.js:not(.reduzido) .etapa-frase{font-size:calc(18px * var(--fs,1));color:var(--prata)}
+  html.js:not(.reduzido) .regua{display:block;position:absolute;left:var(--lateral);right:var(--lateral);bottom:112px;height:1px} /* 112px (e não 56): o número 04 não fica atrás do botão fixo de acessibilidade */
+  .regua-linha,.regua-progresso{position:absolute;inset:0;background:var(--grafite-claro)}
+  .regua-progresso{background:var(--champanhe);transform:scaleX(0);transform-origin:left center}
+  .regua-marca:nth-of-type(3){--i:0}.regua-marca:nth-of-type(4){--i:1}.regua-marca:nth-of-type(5){--i:2}.regua-marca:nth-of-type(6){--i:3}
+  .regua-marca{position:absolute;left:calc(var(--i) * 100% / 3);top:-6px;padding-top:22px;translate:-50% 0;line-height:1;color:var(--metal);white-space:nowrap;transition:color .25s}
+  .regua-marca::before{content:"";position:absolute;left:50%;top:0;width:1px;height:12px;background:var(--grafite-claro);transition:background-color .25s}
+  .regua-marca.ativa{color:var(--champanhe)}
+  .regua-marca.ativa::before{background:var(--champanhe)}
+}
+@media (min-width:1024px){
+  html:not(.js) .etapas-lista,.reduzido .etapas-lista{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* 5.4 A BLACK GARAGE — história e valores */
+.historia{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--e3);row-gap:var(--e8);background:var(--preto)}
+.historia-texto{grid-column:1 / 7}
+.historia-texto .h2{margin:var(--e3) 0 var(--respiro)}
+.historia-texto p:not(.sobretitulo){color:var(--metal);max-width:56ch}
+.destaque-frase{color:var(--prata)}
+.valores{grid-column:8 / 13;align-self:end}
+.valor{position:relative;display:grid;gap:var(--e1);padding:var(--e3) 0}
+.valor .cota{position:absolute;left:0;right:0;top:0}
+.valor dt{display:grid;gap:var(--e1)}
+.valor-num{line-height:1;color:var(--champanhe)}
+.valor dd{color:var(--metal)}
+@media (max-width:1023px){.historia-texto,.valores{grid-column:1 / -1}}
+
+/* 5.5 DÚVIDAS */
+.duvidas{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--e3);row-gap:var(--respiro);background:var(--grafite)}
+.duvidas-cabeca{grid-column:1 / 5;display:grid;gap:var(--e3);align-content:start}
+.duvidas-lista{grid-column:5 / 13}
+.duvidas details{border-bottom:1px solid var(--grafite-claro)}
+.duvidas details:first-child{border-top:1px solid var(--grafite-claro)}
+.duvidas summary{display:grid;grid-template-columns:minmax(0,1fr) 16px;align-items:center;gap:var(--e3);min-height:64px;padding:var(--e2) 0;cursor:pointer;list-style:none}
+.duvidas summary::-webkit-details-marker{display:none}
+.duvidas summary .h3{font-size:min(calc(clamp(16px,1.35vw,20px) * var(--fs,1)),calc((100cqi - 40px) / 11.8))}
+.mais{position:relative;width:16px;height:16px;transition:transform .3s}
+.mais::before,.mais::after{content:"";position:absolute;left:0;top:7.5px;width:16px;height:1.5px;background:var(--champanhe)}
+.mais::after{transform:rotate(90deg)}
+.duvidas details[open] .mais{transform:rotate(45deg)}
+.duvidas details p{padding:0 0 var(--e3);max-width:60ch;color:var(--metal)}
+@media (max-width:1023px){.duvidas-cabeca,.duvidas-lista{grid-column:1 / -1}}
+
+/* 5.6 AGENDE */
+.agende{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--e3);min-height:min(100svh,860px);align-items:center;padding:var(--secao) max(var(--lateral),calc((100% - var(--max)) / 2));overflow:hidden;background:var(--preto)}
+.agende-foto{position:absolute;inset:0}
+.agende-foto img{width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.agende-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.92) 0%,rgba(11,11,12,.92) 30%,rgba(11,11,12,.35) 70%)}
+.agende-conteudo{position:relative;z-index:1;grid-column:1 / 7;max-width:520px;display:grid;gap:var(--e3);justify-items:start}
+.agende-endereco{color:var(--prata)}
+.horario{display:grid;gap:4px}
+.horario div{display:grid;grid-template-columns:auto auto;justify-content:start;gap:var(--e1)}
+.horario dt{color:var(--prata)}
+.horario dt::after{content:" ·";color:var(--metal)}
+.horario dd{color:var(--prata)}
+.agende .nota{margin-top:calc(-1 * var(--e1))}
+@media (max-width:767px){
+  .agende{display:block;min-height:0;padding:0 0 var(--secao)}
+  .agende-foto{position:relative;inset:auto;aspect-ratio:16 / 9}
+  .agende-foto img{object-position:62% 50%}
+  .agende-foto::after{background:linear-gradient(180deg,rgba(11,11,12,0) 60%,var(--preto) 100%)}
+  .agende-conteudo{max-width:none;padding:var(--e5) var(--lateral) 0}
+  .agende-conteudo .botao{width:100%}
+}
+
+/* páginas internas (declaração, privacidade, 404) */
+.pagina{max-width:760px;margin:0 auto;padding:calc(var(--topo) + var(--secao) * .6) var(--lateral) var(--secao)}
+.pagina .h2{margin:var(--e2) 0 var(--e4)}
+.pagina h2:not(.h2){font:400 calc(clamp(18px,1.8vw,22px) * var(--fs,1))/1.3 var(--f-titulo);letter-spacing:.05em;text-transform:uppercase;margin:var(--e5) 0 var(--e2)}
+.pagina p,.pagina li{color:var(--metal)}
+.pagina strong{color:var(--prata)}
+.pagina a:not(.botao){color:var(--prata);text-decoration-color:var(--champanhe);text-underline-offset:4px}
+.pagina ul{list-style:disc;padding-left:1.2em}
+.pagina li+li{margin-top:var(--e1)}
+.pagina .botao{margin-top:var(--e3)}
+
+/* ---------- 6. RODAPÉ PADRÃO (versão Black Garage) ---------- */
+.rodape{background:var(--preto);color:var(--prata);border-top:1px solid var(--grafite-claro);padding:var(--secao) var(--lateral) 88px} /* 88px: a última linha fica acima do botão de acessibilidade */
+.rodape>*{max-width:var(--max);margin-inline:auto}
+.rodape a{color:var(--prata)}
+.rodape-marca{display:grid;gap:var(--e3);padding-bottom:var(--e8);border-bottom:1px solid var(--grafite-claro);overflow:hidden}
+.rodape-simbolo{width:72px;height:auto}
+/* de borda a borda: em Michroma a palavra mede cerca de 11,6 em, então o tamanho é a largura disponível ÷ 11,6 (até 132 px). Nunca corta, nem com texto em 160% */
+.rodape-palavra{font-family:var(--f-titulo);font-weight:400;font-size:min(calc(132px * var(--fs,1)),calc((100vw - 2 * var(--lateral) - 8px) / 11.6));line-height:.9;letter-spacing:.02em;color:var(--prata);white-space:nowrap}
+.rodape-palavra span{display:inline-block}
+.rodape-frase{font:400 calc(clamp(14px,1.4vw,18px) * var(--fs,1))/1.4 var(--f-titulo);letter-spacing:.08em;text-transform:uppercase;color:var(--metal)}
+.rodape-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(14rem * var(--fs,1))),1fr));gap:var(--e5);padding:var(--e5) 0;font-size:calc(16px * var(--fs,1));line-height:1.6;color:var(--metal)}
+.rodape-titulo{font:500 calc(13px * var(--fs,1))/1.4 var(--f-texto);letter-spacing:.28em;text-transform:uppercase;color:var(--champanhe);margin-bottom:var(--e2)}
+.rodape-info p{margin-top:var(--e1)}
+.rodape-info a,.rodape-final a{display:inline-block;padding:10px 0;text-decoration:none;background:linear-gradient(var(--champanhe),var(--champanhe)) 0 85%/0 1px no-repeat;transition:background-size .3s}
+.rodape-info a:hover,.rodape-info a:focus-visible,.rodape-final a:hover,.rodape-final a:focus-visible{background-size:100% 1px}
+.rodape-final{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--e3);align-items:center;padding-top:var(--e3);border-top:1px solid var(--grafite-claro);font-size:calc(14px * var(--fs,1));line-height:1.5;color:var(--metal)}
+.rodape-final p+p{margin-top:0}
+@media (max-width:767px){.rodape-final{grid-template-columns:1fr}.rodape-info{gap:var(--e4)}}
+
+/* ---------- 7. MENU DE ACESSIBILIDADE (padrão; não editar por cliente) ---------- */
+.acess{position:fixed;right:16px;bottom:16px;z-index:65}
+.acess-botao{display:inline-flex;align-items:center;gap:10px;min-height:56px;min-width:56px;padding:0 18px 0 15px;border-radius:var(--r-botao);border:2px solid var(--creme);background:var(--roxo);color:var(--creme);font:600 calc(15px * var(--fs,1))/1 var(--f-texto);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.acess-botao:hover{background:var(--roxo-hover)}
+.acess-botao:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
+@media (max-width:1023px){.acess-rotulo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.acess-botao{padding:0;justify-content:center}}
+.acess-painel{position:absolute;right:0;bottom:68px;width:min(360px,calc(100vw - 32px));max-height:calc(100svh - 120px);overflow-y:auto;background:var(--noite);color:var(--creme);border-radius:20px;padding:var(--e3);display:grid;gap:var(--e1);box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.acess-painel[hidden]{display:none}
+.acess-painel :focus-visible{outline:3px solid var(--creme);outline-offset:2px}
+.acess-cabeca{display:flex;justify-content:space-between;align-items:center;gap:var(--e2);margin-bottom:var(--e1)}
+.acess-titulo{font:400 calc(24px * var(--fs,1))/1.2 var(--f-titulo)}
+.acess-titulo:focus{outline:none}
+.acess-fechar{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--creme);cursor:pointer}
+.acess-fechar:hover{background:var(--fio-claro)}
+.acess-linha{display:flex;align-items:center;justify-content:space-between;gap:var(--e2);padding:var(--e1) 0;border-bottom:1px solid var(--fio-claro)}
+.acess-grupo{display:flex;align-items:center;gap:var(--e1)}
+.acess-grupo button{min-width:48px;min-height:44px;border-radius:12px;border:2px solid var(--lilas-claro);background:transparent;color:var(--creme);font:700 calc(16px * var(--fs,1))/1 var(--f-texto);cursor:pointer}
+.acess-grupo button:disabled{opacity:.4;cursor:not-allowed}
+.acess-valor{min-width:4ch;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.acess-opcao{display:flex;align-items:center;justify-content:space-between;gap:var(--e2);width:100%;min-height:48px;padding:0 var(--e2);border-radius:12px;border:2px solid var(--fio-claro);background:transparent;color:var(--creme);font:600 calc(15px * var(--fs,1))/1.2 var(--f-texto);text-align:left;cursor:pointer}
+.acess-opcao:hover{border-color:var(--lilas-claro)}
+.acess-chave{flex:none;width:40px;height:24px;border-radius:999px;background:var(--fio-claro);position:relative;transition:background-color .15s}
+.acess-chave::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--creme);transition:transform .15s}
+.acess-opcao[aria-pressed="true"]{border-color:var(--creme)}
+.acess-opcao[aria-pressed="true"] .acess-chave{background:var(--lilas)}
+.acess-opcao[aria-pressed="true"] .acess-chave::after{transform:translateX(16px)}
+.acess-zerar{min-height:44px;margin-top:var(--e1);border-radius:var(--r-botao);border:2px solid var(--creme);background:transparent;color:var(--creme);font:600 calc(15px * var(--fs,1))/1 var(--f-texto);cursor:pointer}
+.acess-nota{font-size:calc(13px * var(--fs,1));line-height:1.4;color:var(--lilas-claro)}
+.acess-aviso{position:fixed;right:16px;bottom:84px;z-index:66;width:min(360px,calc(100vw - 32px));background:var(--creme);color:var(--texto);border:2px solid var(--roxo);border-radius:20px;padding:var(--e3);box-shadow:0 18px 48px rgba(0,0,0,.3);display:grid;gap:var(--e1)}
+.js:not(.reduzido) .acess-aviso{animation:sobe .6s 2.5s cubic-bezier(.22,1,.36,1) both}
+@keyframes sobe{0%{visibility:hidden;transform:translateY(24px)}1%{visibility:visible}100%{visibility:visible;transform:none}}
+.acess-aviso p+p{margin-top:0}
+.acess-aviso-t{font-size:calc(18px * var(--fs,1))}
+.acess-aviso-acoes{display:flex;flex-wrap:wrap;gap:var(--e1);margin-top:var(--e1)}
+.acess-aviso-acoes button{min-height:44px;padding:0 18px;border-radius:var(--r-botao);border:2px solid var(--roxo);font:600 calc(15px * var(--fs,1))/1 var(--f-texto);cursor:pointer}
+.acess-aviso-sim{background:var(--roxo);color:var(--creme)}
+.acess-aviso-nao{background:transparent;color:var(--roxo)}
+.acess-aviso :focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
+@media (max-width:767px){.acess-aviso{bottom:auto;top:calc(var(--topo) + 12px)}}
+@media print{.acess,.acess-aviso,.topo{display:none}}
+
+/* opções do menu */
+html.legivel{--f-titulo:var(--f-texto)}
+html.legivel body,html.legivel h1,html.legivel h2,html.legivel h3{letter-spacing:.02em!important}
+html.espaco p,html.espaco li,html.espaco dd,html.espaco summary{line-height:1.9!important;letter-spacing:.03em;word-spacing:.12em}
+html.links a{text-decoration:underline!important;text-decoration-thickness:3px!important;text-underline-offset:4px}
+html.links a,html.links button:not(.acess-opcao),html.links summary{outline:3px dashed currentColor;outline-offset:2px}
+html.reduzido *,html.reduzido *::before,html.reduzido *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* cores da marca no menu (bloco 7 fica igual; aqui só o que o fundo escuro pede) */
+.acess-botao{color:var(--preto);border-color:var(--preto)}
+.acess-titulo{font:400 calc(18px * var(--fs,1))/1.3 var(--f-titulo);letter-spacing:.04em;text-transform:uppercase}
+.acess-aviso{background:var(--grafite);color:var(--prata);border-color:var(--champanhe)}
+.acess-aviso-sim{color:var(--preto)}
+.acess-aviso-nao{color:var(--prata)}
+.acess-aviso :focus-visible{outline-color:var(--prata)}

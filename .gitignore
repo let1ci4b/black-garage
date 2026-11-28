@@ -1,0 +1,7 @@
+node_modules/
+dist/
+# prints de conferência da v2 (64 imagens, 4 MB): ficam só no computador
+docs/prints-v2/
+.DS_Store
+Thumbs.db
+*.log

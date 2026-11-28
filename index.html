@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Menu de acessibilidade: aplica as escolhas antes de desenhar a página. Não editar. -->
+  <script>
+    (function(){var d=document.documentElement,a={};d.classList.add('js');try{a=JSON.parse(localStorage.getItem('acess')||'{}')}catch(e){}
+    if(a.fs)d.style.setProperty('--fs',a.fs);['contraste','legivel','espaco','links'].forEach(function(k){if(a[k])d.classList.add(k)});
+    if(a.parado)d.classList.add('pausado');if(a.parado||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('reduzido');})();
+  </script>
+  <title>Estética automotiva em São José (SC) · Black Garage (exemplo)</title>
+  <meta name="description" content="Exemplo fictício de site para estética automotiva: polimento, vitrificação, película de proteção e higienização, com preços e etapas explicadas.">
+  <!-- noindex até a Letícia aprovar o exemplo; depois, trocar por "index, follow, max-image-preview:large" nas 4 páginas -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="__URL__">
+  <meta name="theme-color" content="#0B0B0C">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/fontes/michroma-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/img/abertura.webp" as="image" type="image/webp" fetchpriority="high">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Black Garage">
+  <meta property="og:title" content="Estética automotiva em São José (SC) · Black Garage (exemplo)">
+  <meta property="og:description" content="Exemplo fictício de site para estética automotiva: polimento, vitrificação, película de proteção e higienização, com preços e etapas explicadas.">
+  <meta property="og:url" content="__URL__">
+  <meta property="og:image" content="__URL__compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Logo da Black Garage, monograma BG em champanhe, ao lado de um carro preto num estúdio escuro.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Estética automotiva em São José (SC) · Black Garage (exemplo)">
+  <meta name="twitter:description" content="Exemplo fictício de site para estética automotiva: polimento, vitrificação, película de proteção e higienização, com preços e etapas explicadas.">
+  <meta name="twitter:image" content="__URL__compartilhar.jpg">
+  <meta name="twitter:image:alt" content="Logo da Black Garage, monograma BG em champanhe, ao lado de um carro preto num estúdio escuro.">
+  <!-- Dados para o Google. Exemplo fictício: sem endereço de rua e sem telefone. -->
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "@id": "__URL__#site", "url": "__URL__", "name": "Black Garage", "inLanguage": "pt-BR", "creator": {"@type": "Person", "name": "Letícia Beatriz"}},
+    {"@type": "WebPage", "@id": "__URL__#pagina", "url": "__URL__", "name": "Estética automotiva em São José (SC) · Black Garage (exemplo)", "isPartOf": {"@id": "__URL__#site"}, "about": {"@id": "__URL__#negocio"}, "inLanguage": "pt-BR"},
+    {"@type": "AutoWash", "@id": "__URL__#negocio", "name": "Black Garage", "description": "Demonstração: exemplo fictício de portfólio de Letícia Beatriz. Estúdio de estética automotiva inventado, com preços fictícios.", "url": "__URL__", "image": "__URL__compartilhar.jpg", "logo": "__URL__img/logo.svg", "slogan": "A diferença está nos detalhes.",
+     "address": {"@type": "PostalAddress", "addressLocality": "São José", "addressRegion": "SC", "addressCountry": "BR"},
+     "openingHoursSpecification": [
+       {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"},
+       {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00"}],
+     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Serviços (preços fictícios, a partir de)", "itemListElement": [
+       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Lavagem detalhada"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 180, "priceCurrency": "BRL"}},
+       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Polimento técnico"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 900, "priceCurrency": "BRL"}},
+       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vitrificação"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 1800, "priceCurrency": "BRL"}},
+       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Película de proteção (PPF) frontal"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3500, "priceCurrency": "BRL"}},
+       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Limpeza técnica do motor"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 250, "priceCurrency": "BRL"}},
+       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Higienização interna"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 450, "priceCurrency": "BRL"}}]}},
+    {"@type": "FAQPage", "@id": "__URL__#duvidas", "mainEntity": [
+      {"@type": "Question", "name": "Quanto tempo o carro fica com vocês?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do serviço: de 2 horas (limpeza do motor) a 3 dias (película de proteção). O tempo de cada um está em Serviços."}},
+      {"@type": "Question", "name": "Quanto dura a vitrificação?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do produto e de como o carro é lavado depois. Na avaliação, dizemos a duração indicada pelo fabricante do produto que vamos usar."}},
+      {"@type": "Question", "name": "O polimento tira todos os riscos?", "acceptedAnswer": {"@type": "Answer", "text": "Nem todos. Riscos que passaram do verniz não saem com polimento. Na avaliação com luz, mostramos o que dá para corrigir antes de começar."}},
+      {"@type": "Question", "name": "Preciso agendar?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, pelo WhatsApp. Assim o espaço e o tempo ficam reservados para o seu carro."}},
+      {"@type": "Question", "name": "Posso esperar no local?", "acceptedAnswer": {"@type": "Answer", "text": "Nos serviços de até 3 horas, sim. Nos mais longos, combinamos a entrega e a retirada."}}]}
+  ]}
+  </script>
+  <link rel="stylesheet" href="/src/estilo.css">
+</head>
+<body id="topo" data-whats="5548984395620" data-msg="Oi! Vi o exemplo da Black Garage e quero um site assim.">
+  <a class="pular pular-link" href="#conteudo">Pular a abertura</a>
+
+  <header class="topo">
+    <a class="topo-logo" href="#topo"><img class="topo-logo-grande" src="/img/logo.svg" alt="Black Garage, início" width="302" height="32"><img class="topo-logo-simbolo" src="/img/simbolo.svg" alt="Black Garage, início" width="72" height="28"><span class="topo-logo-texto" aria-hidden="true">BLACK GARAGE</span></a>
+    <nav class="topo-nav" aria-label="Seções">
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#como-trabalhamos">Como trabalhamos</a></li>
+        <li><a href="#black-garage">A Black Garage</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+        <li><a href="#agende">Agende</a></li>
+      </ul>
+    </nav>
+    <a class="botao-sec botao-pequeno js-whats" href="https://wa.me/5548984395620" target="_blank" rel="noopener">Agendar<span class="sr"> pelo WhatsApp (abre o WhatsApp)</span></a>
+  </header>
+
+  <main>
+    <!-- 3.1 ABERTURA: o carro que se abre (quadros conduzidos pela rolagem) -->
+    <section id="abertura" class="abertura" aria-labelledby="titulo-abertura">
+      <div class="abertura-palco">
+        <div class="carro">
+          <img class="carro-reserva" src="/img/abertura.webp" width="1600" height="900" fetchpriority="high" alt="">
+          <img class="carro-parado" src="/img/abertura-aberto.webp" width="1600" height="900" loading="lazy" alt="">
+          <canvas class="carro-canvas" aria-hidden="true"></canvas>
+          <div class="etiqueta" data-n="1" aria-hidden="true"><span class="etiqueta-ponto"></span><svg class="etiqueta-linha" width="1" height="1"><line x1="0" y1="0" x2="-150" y2="70" pathLength="1"/></svg><span class="etiqueta-ancora"><span class="etiqueta-caixa"><span class="etiqueta-num">01 · Carroceria e rodas</span><span class="etiqueta-servico">Lavagem detalhada</span></span></span></div>
+          <div class="etiqueta" data-n="2" aria-hidden="true"><span class="etiqueta-ponto"></span><svg class="etiqueta-linha" width="1" height="1"><line x1="0" y1="0" x2="-170" y2="-90" pathLength="1"/></svg><span class="etiqueta-ancora"><span class="etiqueta-caixa"><span class="etiqueta-num">02 · Pintura</span><span class="etiqueta-servico">Polimento técnico</span></span></span></div>
+          <div class="etiqueta" data-n="3" aria-hidden="true"><span class="etiqueta-ponto"></span><svg class="etiqueta-linha" width="1" height="1"><line x1="0" y1="0" x2="-160" y2="-80" pathLength="1"/></svg><span class="etiqueta-ancora"><span class="etiqueta-caixa"><span class="etiqueta-num">03 · Teto</span><span class="etiqueta-servico">Vitrificação</span></span></span></div>
+          <div class="etiqueta" data-n="4" aria-hidden="true"><span class="etiqueta-ponto"></span><svg class="etiqueta-linha" width="1" height="1"><line x1="0" y1="0" x2="-190" y2="80" pathLength="1"/></svg><span class="etiqueta-ancora"><span class="etiqueta-caixa"><span class="etiqueta-num">04 · Para-choque</span><span class="etiqueta-servico">Película de proteção</span></span></span></div>
+          <div class="etiqueta" data-n="5" aria-hidden="true"><span class="etiqueta-ponto"></span><svg class="etiqueta-linha" width="1" height="1"><line x1="0" y1="0" x2="-220" y2="-110" pathLength="1"/></svg><span class="etiqueta-ancora"><span class="etiqueta-caixa"><span class="etiqueta-num">05 · Motor</span><span class="etiqueta-servico">Limpeza técnica</span></span></span></div>
+          <div class="etiqueta" data-n="6" aria-hidden="true"><span class="etiqueta-ponto"></span><svg class="etiqueta-linha" width="1" height="1"><line x1="0" y1="0" x2="-190" y2="-120" pathLength="1"/></svg><span class="etiqueta-ancora"><span class="etiqueta-caixa"><span class="etiqueta-num">06 · Interior</span><span class="etiqueta-servico">Higienização</span></span></span></div>
+        </div>
+        <div class="abertura-veu" aria-hidden="true"></div>
+
+        <div class="abertura-texto">
+          <p class="sobretitulo">Black Garage · Estética automotiva</p>
+          <h1 id="titulo-abertura" class="h1">A diferença está nos detalhes.</h1>
+          <p class="abertura-corpo">Polimento, vitrificação, película de proteção e higienização, com cada etapa explicada antes de começar.</p>
+          <a class="botao js-whats" href="https://wa.me/5548984395620" target="_blank" rel="noopener">Agendar pelo WhatsApp<span class="sr"> (abre o WhatsApp)</span><span class="seta" aria-hidden="true">→</span></a>
+        </div>
+
+        <ol class="abertura-lista visualmente-oculto">
+          <li><span class="abertura-lista-num">01<span class="sr"> ·</span></span> <span class="abertura-lista-parte">Carroceria e rodas<span class="sr">:</span></span> <span class="abertura-lista-servico">Lavagem detalhada</span></li>
+          <li><span class="abertura-lista-num">02<span class="sr"> ·</span></span> <span class="abertura-lista-parte">Pintura<span class="sr">:</span></span> <span class="abertura-lista-servico">Polimento técnico</span></li>
+          <li><span class="abertura-lista-num">03<span class="sr"> ·</span></span> <span class="abertura-lista-parte">Teto<span class="sr">:</span></span> <span class="abertura-lista-servico">Vitrificação</span></li>
+          <li><span class="abertura-lista-num">04<span class="sr"> ·</span></span> <span class="abertura-lista-parte">Para-choque<span class="sr">:</span></span> <span class="abertura-lista-servico">Película de proteção</span></li>
+          <li><span class="abertura-lista-num">05<span class="sr"> ·</span></span> <span class="abertura-lista-parte">Motor<span class="sr">:</span></span> <span class="abertura-lista-servico">Limpeza técnica</span></li>
+          <li><span class="abertura-lista-num">06<span class="sr"> ·</span></span> <span class="abertura-lista-parte">Interior<span class="sr">:</span></span> <span class="abertura-lista-servico">Higienização</span></li>
+        </ol>
+
+        <div class="abertura-final">
+          <h2 class="h2">Seu carro, peça por peça.</h2>
+          <a class="botao js-whats" href="https://wa.me/5548984395620" target="_blank" rel="noopener">Agendar pelo WhatsApp<span class="sr"> (abre o WhatsApp)</span><span class="seta" aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="cartao-etiqueta" aria-hidden="true" aria-live="off"><span class="etiqueta-num"></span><span class="etiqueta-servico"></span></div>
+        <div class="abertura-carga" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <div id="conteudo" tabindex="-1">
+      <!-- 3.2 SERVIÇOS: ficha de serviços -->
+      <section id="servicos" class="servicos" aria-labelledby="titulo-servicos">
+        <div class="cabecalho">
+          <p class="sobretitulo">Serviços</p>
+          <h2 id="titulo-servicos" class="h2">Cada serviço, com tempo e preço.</h2>
+          <p class="cabecalho-texto">Os valores são de partida. O preço final sai da avaliação com luz, antes de começar, sem surpresa no fim.</p>
+        </div>
+        <ul class="servicos-lista">
+          <li><a class="servico js-whats" data-servico="Lavagem detalhada" data-foto="/img/servico-lavagem.webp" href="https://wa.me/5548984395620" target="_blank" rel="noopener">
+            <img class="servico-foto" src="/img/servico-lavagem-400.webp" srcset="/img/servico-lavagem-400.webp 400w, /img/servico-lavagem.webp 800w" sizes="(max-width: 767px) 64px, 280px" width="800" height="1000" loading="lazy" alt="">
+            <span class="servico-num">01</span><h3 class="h3 servico-nome">Lavagem detalhada</h3><span class="servico-info"><span class="servico-tempo">3 h</span><span class="servico-preco"><span class="seta" aria-hidden="true">→</span><span class="servico-apartir">a partir de</span> R$ 180</span></span><span class="sr"> (abre o WhatsApp)</span></a></li>
+          <li><a class="servico js-whats" data-servico="Polimento técnico" data-foto="/img/servico-polimento.webp" href="https://wa.me/5548984395620" target="_blank" rel="noopener">
+            <img class="servico-foto" src="/img/servico-polimento-400.webp" srcset="/img/servico-polimento-400.webp 400w, /img/servico-polimento.webp 800w" sizes="(max-width: 767px) 64px, 280px" width="800" height="1000" loading="lazy" alt="">
+            <span class="servico-num">02</span><h3 class="h3 servico-nome">Polimento técnico</h3><span class="servico-info"><span class="servico-tempo">1 a 2 dias</span><span class="servico-preco"><span class="seta" aria-hidden="true">→</span><span class="servico-apartir">a partir de</span> R$ 900</span></span><span class="sr"> (abre o WhatsApp)</span></a></li>
+          <li><a class="servico js-whats" data-servico="Vitrificação" data-foto="/img/servico-vitrificacao.webp" href="https://wa.me/5548984395620" target="_blank" rel="noopener">
+            <img class="servico-foto" src="/img/servico-vitrificacao-400.webp" srcset="/img/servico-vitrificacao-400.webp 400w, /img/servico-vitrificacao.webp 800w" sizes="(max-width: 767px) 64px, 280px" width="800" height="1000" loading="lazy" alt="">
+            <span class="servico-num">03</span><h3 class="h3 servico-nome">Vitrificação</h3><span class="servico-info"><span class="servico-tempo">2 dias</span><span class="servico-preco"><span class="seta" aria-hidden="true">→</span><span class="servico-apartir">a partir de</span> R$ 1.800</span></span><span class="sr"> (abre o WhatsApp)</span></a></li>
+          <li><a class="servico js-whats" data-servico="Película de proteção (PPF) frontal" data-foto="/img/servico-ppf.webp" href="https://wa.me/5548984395620" target="_blank" rel="noopener">
+            <img class="servico-foto" src="/img/servico-ppf-400.webp" srcset="/img/servico-ppf-400.webp 400w, /img/servico-ppf.webp 800w" sizes="(max-width: 767px) 64px, 280px" width="800" height="1000" loading="lazy" alt="">
+            <span class="servico-num">04</span><h3 class="h3 servico-nome">Película de proteção (PPF) frontal</h3><span class="servico-info"><span class="servico-tempo">3 dias</span><span class="servico-preco"><span class="seta" aria-hidden="true">→</span><span class="servico-apartir">a partir de</span> R$ 3.500</span></span><span class="sr"> (abre o WhatsApp)</span></a></li>
+          <li><a class="servico js-whats" data-servico="Limpeza técnica do motor" data-foto="/img/servico-motor.webp" href="https://wa.me/5548984395620" target="_blank" rel="noopener">
+            <img class="servico-foto" src="/img/servico-motor-300.webp" srcset="/img/servico-motor-300.webp 300w, /img/servico-motor.webp 600w" sizes="(max-width: 767px) 64px, 280px" width="600" height="750" loading="lazy" alt="">
+            <span class="servico-num">05</span><h3 class="h3 servico-nome">Limpeza técnica do motor</h3><span class="servico-info"><span class="servico-tempo">2 h</span><span class="servico-preco"><span class="seta" aria-hidden="true">→</span><span class="servico-apartir">a partir de</span> R$ 250</span></span><span class="sr"> (abre o WhatsApp)</span></a></li>
+          <li><a class="servico js-whats" data-servico="Higienização interna" data-foto="/img/servico-higienizacao.webp" href="https://wa.me/5548984395620" target="_blank" rel="noopener">
+            <img class="servico-foto" src="/img/servico-higienizacao-400.webp" srcset="/img/servico-higienizacao-400.webp 400w, /img/servico-higienizacao.webp 800w" sizes="(max-width: 767px) 64px, 280px" width="800" height="1000" loading="lazy" alt="">
+            <span class="servico-num">06</span><h3 class="h3 servico-nome">Higienização interna</h3><span class="servico-info"><span class="servico-tempo">1 dia</span><span class="servico-preco"><span class="seta" aria-hidden="true">→</span><span class="servico-apartir">a partir de</span> R$ 450</span></span><span class="sr"> (abre o WhatsApp)</span></a></li>
+        </ul>
+        <div class="servicos-rodape">
+          <p class="nota">Preços fictícios deste exemplo. Imagens ilustrativas geradas por IA.</p>
+          <a class="botao js-whats" href="https://wa.me/5548984395620" target="_blank" rel="noopener">Agendar pelo WhatsApp<span class="sr"> (abre o WhatsApp)</span><span class="seta" aria-hidden="true">→</span></a>
+        </div>
+        <div class="servicos-cursor" aria-hidden="true"></div>
+      </section>
+
+      <!-- 3.3 COMO TRABALHAMOS: régua de cotas -->
+      <section id="como-trabalhamos" class="etapas" aria-labelledby="titulo-etapas">
+        <div class="cabecalho">
+          <p class="sobretitulo">Como trabalhamos</p>
+          <h2 id="titulo-etapas" class="h2">Cada etapa tem um propósito.</h2>
+          <p class="cabecalho-texto">Antes de qualquer produto, olhamos a pintura sob luz forte. Você sabe o que vai ser feito e por quê.</p>
+        </div>
+        <div class="etapas-trilha">
+          <div class="etapas-palco">
+            <ol class="etapas-lista">
+              <li class="etapa ativa">
+                <div class="etapa-quadro"><img src="/img/etapa-avaliacao-400.webp" srcset="/img/etapa-avaliacao-400.webp 400w, /img/etapa-avaliacao.webp 800w" sizes="(max-width: 1023px) 100vw, 400px" width="800" height="1000" loading="lazy" alt=""></div>
+                <div class="etapa-texto"><p class="etapa-num">01</p><h3 class="h3 etapa-nome">Avaliação com luz</h3><p class="etapa-frase">Olhamos a pintura sob luz forte e mostramos o que dá para corrigir, antes de começar.</p></div>
+              </li>
+              <li class="etapa">
+                <div class="etapa-quadro"><img src="/img/etapa-correcao-400.webp" srcset="/img/etapa-correcao-400.webp 400w, /img/etapa-correcao.webp 800w" sizes="(max-width: 1023px) 100vw, 400px" width="800" height="1000" loading="lazy" alt=""></div>
+                <div class="etapa-texto"><p class="etapa-num">02</p><h3 class="h3 etapa-nome">Correção</h3><p class="etapa-frase">O polimento tira as marcas finas sem gastar verniz além do necessário.</p></div>
+              </li>
+              <li class="etapa">
+                <div class="etapa-quadro"><img src="/img/etapa-protecao-400.webp" srcset="/img/etapa-protecao-400.webp 400w, /img/etapa-protecao.webp 800w" sizes="(max-width: 1023px) 100vw, 400px" width="800" height="1000" loading="lazy" alt=""></div>
+                <div class="etapa-texto"><p class="etapa-num">03</p><h3 class="h3 etapa-nome">Proteção</h3><p class="etapa-frase">Vitrificação ou película, conforme o uso do carro e o combinado na avaliação.</p></div>
+              </li>
+              <li class="etapa">
+                <div class="etapa-quadro"><img src="/img/etapa-entrega-400.webp" srcset="/img/etapa-entrega-400.webp 400w, /img/etapa-entrega.webp 800w" sizes="(max-width: 1023px) 100vw, 400px" width="800" height="1000" loading="lazy" alt=""></div>
+                <div class="etapa-texto"><p class="etapa-num">04</p><h3 class="h3 etapa-nome">Interior e entrega</h3><p class="etapa-frase">Higienização por dentro e conferência com você, item por item, antes de devolver as chaves.</p></div>
+              </li>
+            </ol>
+            <div class="regua" aria-hidden="true">
+              <span class="regua-linha"></span><span class="regua-progresso"></span>
+              <span class="regua-marca">01</span><span class="regua-marca">02</span><span class="regua-marca">03</span><span class="regua-marca">04</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.4 A BLACK GARAGE: história e valores -->
+      <section id="black-garage" class="historia" aria-labelledby="titulo-historia">
+        <div class="historia-texto">
+          <p class="sobretitulo">A Black Garage</p>
+          <h2 id="titulo-historia" class="h2">Black. Garage.</h2>
+          <p class="revela"><span class="destaque-frase">Para muita gente, o carro é conquista, personalidade e paixão.</span> Na Black Garage, ele recebe o tempo que merece.</p>
+          <p class="revela"><span class="destaque-frase">Black é a cor que nunca sai de moda: sóbria, firme, sem exagero.</span> Garage é o lugar onde a paixão por carros ganha espaço, e cada veículo recebe atenção em cada detalhe.</p>
+          <p class="revela"><span class="destaque-frase">Acreditamos que a diferença está nos detalhes.</span> Limpar, polir e proteger são etapas; o cuidado está em respeitar cada linha, cada acabamento e cada característica do seu carro.</p>
+          <p class="revela"><span class="destaque-frase">O resultado final importa.</span> O processo também.</p>
+        </div>
+        <dl class="valores">
+          <div class="valor revela"><span class="cota" aria-hidden="true"></span><dt><span class="valor-num">01</span> <span class="h3 valor-nome">Sofisticação</span></dt><dd>Uma identidade elegante, moderna e atemporal.</dd></div>
+          <div class="valor revela"><span class="cota" aria-hidden="true"></span><dt><span class="valor-num">02</span> <span class="h3 valor-nome">Precisão</span></dt><dd>Cada detalhe importa, e cada etapa tem seu propósito.</dd></div>
+          <div class="valor revela"><span class="cota" aria-hidden="true"></span><dt><span class="valor-num">03</span> <span class="h3 valor-nome">Excelência</span></dt><dd>Um carro limpo é o mínimo; o objetivo é um resultado que impressiona.</dd></div>
+          <div class="valor revela"><span class="cota" aria-hidden="true"></span><dt><span class="valor-num">04</span> <span class="h3 valor-nome">Confiança</span></dt><dd>Você sabe o que está sendo feito no seu carro, em cada etapa.</dd></div>
+        </dl>
+      </section>
+
+      <!-- 3.5 DÚVIDAS -->
+      <section id="duvidas" class="duvidas" aria-labelledby="titulo-duvidas">
+        <div class="duvidas-cabeca">
+          <p class="sobretitulo">Dúvidas</p>
+          <h2 id="titulo-duvidas" class="h2">Antes de agendar.</h2>
+        </div>
+        <div class="duvidas-lista">
+          <details><summary><h3 class="h3">Quanto tempo o carro fica com vocês?</h3><span class="mais" aria-hidden="true"></span></summary><p>Depende do serviço: de 2 horas (limpeza do motor) a 3 dias (película de proteção). O tempo de cada um está em <a class="link" href="#servicos">Serviços</a>.</p></details>
+          <details><summary><h3 class="h3">Quanto dura a vitrificação?</h3><span class="mais" aria-hidden="true"></span></summary><p>Depende do produto e de como o carro é lavado depois. Na avaliação, dizemos a duração indicada pelo fabricante do produto que vamos usar.</p></details>
+          <details><summary><h3 class="h3">O polimento tira todos os riscos?</h3><span class="mais" aria-hidden="true"></span></summary><p>Nem todos. Riscos que passaram do verniz não saem com polimento. Na avaliação com luz, mostramos o que dá para corrigir antes de começar.</p></details>
+          <details><summary><h3 class="h3">Preciso agendar?</h3><span class="mais" aria-hidden="true"></span></summary><p>Sim, pelo WhatsApp. Assim o espaço e o tempo ficam reservados para o seu carro.</p></details>
+          <details><summary><h3 class="h3">Posso esperar no local?</h3><span class="mais" aria-hidden="true"></span></summary><p>Nos serviços de até 3 horas, sim. Nos mais longos, combinamos a entrega e a retirada.</p></details>
+        </div>
+      </section>
+
+      <!-- 3.6 AGENDE -->
+      <section id="agende" class="agende" aria-labelledby="titulo-agende">
+        <div class="agende-foto">
+          <img src="/img/agende-800.webp" srcset="/img/agende-800.webp 800w, /img/agende.webp 1600w" sizes="(max-width: 767px) 100vw, 100vw" width="1600" height="900" loading="lazy" alt="">
+        </div>
+        <div class="agende-conteudo">
+          <p class="sobretitulo">Agende</p>
+          <h2 id="titulo-agende" class="h2">Agende uma avaliação.</h2>
+          <address class="agende-endereco">Rua Exemplo, 100 · São José/SC (endereço fictício)</address>
+          <dl class="horario">
+            <div><dt>Seg. a sex.</dt><dd>8h às 18h</dd></div>
+            <div><dt>Sáb.</dt><dd>8h às 12h</dd></div>
+          </dl>
+          <a class="botao js-whats" href="https://wa.me/5548984395620" target="_blank" rel="noopener">Agendar pelo WhatsApp<span class="sr"> (abre o WhatsApp)</span><span class="seta" aria-hidden="true">→</span></a>
+          <p class="nota">Imagem ilustrativa gerada por IA.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Rodapé padrão (02_PADROES\SITES\padrao-rodape.md), na versão da Black Garage. Igual nas 4 páginas: mudou aqui, mude nas outras. -->
+  <footer class="rodape">
+    <div class="rodape-marca">
+      <img class="rodape-simbolo" src="/img/simbolo.svg" alt="" width="72" height="28">
+      <p class="rodape-palavra" aria-hidden="true"><span>BLACK GARAGE</span></p>
+      <p class="rodape-frase">A diferença está nos detalhes.</p>
+    </div>
+    <div class="rodape-info">
+      <section aria-labelledby="rod-contato">
+        <h2 class="rodape-titulo" id="rod-contato">Contato</h2>
+        <ul>
+          <li><a class="js-whats" href="https://wa.me/5548984395620" target="_blank" rel="noopener">WhatsApp (48) 98439-5620<span class="sr"> (abre o WhatsApp)</span></a></li>
+          <li><a href="https://www.instagram.com/leticiabeatriz.dev/" target="_blank" rel="noopener">Instagram @leticiabeatriz.dev<span class="sr"> (abre em outra aba)</span></a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="rod-onde">
+        <h2 class="rodape-titulo" id="rod-onde">Onde e quando</h2>
+        <address>Rua Exemplo, 100 · São José/SC (endereço fictício)</address>
+        <p>Seg. a sex. · 8h às 18h<br>Sáb. · 8h às 12h</p>
+        <!-- Num cliente real: link do Google Maps do endereço -->
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%A3o+Jos%C3%A9+SC" target="_blank" rel="noopener">Abrir no mapa<span class="sr"> (abre em outra aba)</span></a></p>
+      </section>
+      <nav aria-labelledby="rod-nav">
+        <h2 class="rodape-titulo" id="rod-nav">No site</h2>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#como-trabalhamos">Como trabalhamos</a></li>
+          <li><a href="#black-garage">A Black Garage</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+          <li><a href="#agende">Agende</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="rod-acess">
+        <h2 class="rodape-titulo" id="rod-acess">Acessibilidade e privacidade</h2>
+        <ul>
+          <li><a href="/acessibilidade.html">Declaração de acessibilidade</a></li>
+          <li><a href="/privacidade.html">Privacidade</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="rodape-final">
+      <p>© <span class="js-ano">2026</span> Black Garage · Exemplo fictício de portfólio · Imagens ilustrativas geradas por IA</p>
+      <p><a href="https://portfolio-85x.pages.dev/">Site por Letícia Beatriz</a> · <a href="#topo">Voltar ao topo ↑</a></p>
+    </div>
+  </footer>
+  <!-- Cloudflare Web Analytics (sem cookies): ligar em "Web Analytics" no painel do projeto no Cloudflare Pages.
+       Se preferir o código, cole aqui o <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"[preencher]"}'></script> -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
