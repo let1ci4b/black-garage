@@ -7,7 +7,7 @@
 
 Site cinematográfico de uma página para um estúdio de estética automotiva: o carro se abre conforme a rolagem, e cada parte ganha uma etiqueta com o serviço que cuida dela.
 
-[Ver o site](https://black-garage.pages.dev/) (em breve) · [Declaração de acessibilidade](https://black-garage.pages.dev/acessibilidade.html) · [Privacidade](https://black-garage.pages.dev/privacidade.html)
+[Ver o site](https://black-garage.pages.dev/) · [Declaração de acessibilidade](https://black-garage.pages.dev/acessibilidade) · [Privacidade](https://black-garage.pages.dev/privacidade)
 
 ![Status: em revisão](https://img.shields.io/badge/status-em%20revis%C3%A3o-C9B38A)
 ![WCAG 2.2 AA: axe sem violações](https://img.shields.io/badge/WCAG%202.2%20AA-axe%20sem%20viola%C3%A7%C3%B5es-1C1D20)
