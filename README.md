@@ -67,6 +67,7 @@ Testes da etapa de entrega, em 28/11/2026: no site gerado pelo `npm run build` e
 | Peso | primeira carga 0,29 MB; os quadros da abertura chegam depois: 2,0 MB no celular, 5,1 MB no computador |
 | Texto em 160% e zoom de 200% | nada sai da tela em 320, 390 e 1440 px |
 | Teclado | o primeiro foco é "Pular a abertura", que leva ao conteúdo; foco sempre visível, nunca atrás da barra |
+| Celulares de verdade | Android e iPhone: abertura, WhatsApp e menu Acessibilidade conferidos |
 | Movimento reduzido | pelo aparelho e pelo menu ("Parar animações"): nenhuma animação rodando |
 
 \* SEO 69 só porque as páginas estão com `noindex` (fora do Google) enquanto o exemplo está em revisão. Sem o `noindex`, o item que falha some.
