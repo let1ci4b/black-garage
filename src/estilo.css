@@ -89,8 +89,8 @@ address{font-style:normal}
 .botao:hover{background:var(--champanhe-hover)}
 .botao:focus-visible{outline:2px solid var(--prata);outline-offset:3px}
 .botao:active{transform:scale(.98)}
-.botao .seta{display:inline-block;opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s;margin-right:-6px}
-.botao:hover .seta,.botao:focus-visible .seta{opacity:1;transform:none}
+.botao .seta{display:inline-block;opacity:0;visibility:hidden;transform:translateX(-4px);transition:opacity .25s,transform .25s,visibility .25s;margin-right:-6px}
+.botao:hover .seta,.botao:focus-visible .seta{opacity:1;visibility:visible;transform:none}
 .botao-sec{display:inline-grid;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:1px solid var(--champanhe);border-radius:var(--r-sm);background:transparent;color:var(--prata);font:700 calc(13px * var(--fs,1))/1.1 var(--f-texto);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background-color .25s}
 .botao-sec:hover{background:rgba(201,179,138,.12)}
 .botao-sec:active{transform:scale(.98)}
@@ -242,11 +242,11 @@ html:not(.js) .abertura-lista,.reduzido .abertura-lista,.abertura-parada .abertu
 .servico-tempo{font-size:calc(15px * var(--fs,1));line-height:1.4;color:var(--metal)}
 .servico-preco{justify-self:end;text-align:right;font:500 calc(18px * var(--fs,1))/1.3 var(--f-texto);color:var(--prata);white-space:nowrap}
 .servico-apartir{font-size:calc(15px * var(--fs,1));color:var(--metal);font-weight:400}
-.servico-preco .seta{display:inline-block;margin-right:10px;font-size:calc(16px * var(--fs,1));color:var(--champanhe);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.servico-preco .seta{display:inline-block;margin-right:10px;font-size:calc(16px * var(--fs,1));color:var(--champanhe);opacity:0;visibility:hidden;transform:translateX(-6px);transition:opacity .25s,transform .25s,visibility .25s}
 @media (pointer:fine){
   .servico:hover,.servico:focus-visible{background:var(--grafite)}
   .servico:hover .servico-nome,.servico:focus-visible .servico-nome{transform:translateX(12px)}
-  .servico:hover .seta,.servico:focus-visible .seta{opacity:1;transform:none}
+  .servico:hover .seta,.servico:focus-visible .seta{opacity:1;visibility:visible;transform:none}
 }
 .servico:focus-visible{outline-offset:-2px}
 /* no foco do teclado, a foto aparece parada na coluna do tempo, à direita da linha */

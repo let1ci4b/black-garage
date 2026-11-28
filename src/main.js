@@ -18,10 +18,11 @@ iniciarEtapas({ parado });
 if (!parado) {
   // 3.4 A Black Garage: parágrafos e valores sobem; a linha de cada valor cresce
   const revela = gsap.utils.toArray('.revela');
-  gsap.set(revela, { y: 24, opacity: 0 });
+  // revela por recorte (clip-path), não por transparência: o texto nunca fica "apagado", e o WAVE não acusa falso erro de contraste
+  gsap.set(revela, { y: 24, clipPath: 'inset(0% 0% 100% 0%)' });
   ScrollTrigger.batch(revela, {
     start: 'top 80%', once: true,
-    onEnter: els => gsap.to(els, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.08 })
+    onEnter: els => gsap.to(els, { y: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power3.out', stagger: 0.08, clearProps: 'clipPath' })
   });
   const cotas = gsap.utils.toArray('.valor .cota');
   gsap.set(cotas, { scaleX: 0 });
