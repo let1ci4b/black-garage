@@ -37,6 +37,9 @@ export function iniciarAbertura({ parado }) {
   if (lenta) document.documentElement.classList.add('abertura-parada');
   const estatica = parado || lenta;
 
+  // pathLength vai pelo script: o validador W3C (SVG 1.1) não aceita esse atributo em <line> no HTML
+  etiquetas.forEach(et => et.querySelector('line').setAttribute('pathLength', '1'));
+
   // posição das etiquetas: o ponto fica sobre a parte; a caixa sai do ponto por (dx, dy) × min(1, largura/1440)
   let W = 0, H = 0;
   function medir() {

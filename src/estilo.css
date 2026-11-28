@@ -400,10 +400,10 @@ html:not(.js) .abertura-lista,.reduzido .abertura-lista,.abertura-parada .abertu
 .rodape{background:var(--preto);color:var(--prata);border-top:1px solid var(--grafite-claro);padding:var(--secao) var(--lateral) 88px} /* 88px: a última linha fica acima do botão de acessibilidade */
 .rodape>*{max-width:var(--max);margin-inline:auto}
 .rodape a{color:var(--prata)}
-.rodape-marca{display:grid;gap:var(--e3);padding-bottom:var(--e8);border-bottom:1px solid var(--grafite-claro);overflow:hidden}
+.rodape-marca{container-type:inline-size;display:grid;gap:var(--e3);padding-bottom:var(--e8);border-bottom:1px solid var(--grafite-claro);overflow:hidden}
 .rodape-simbolo{width:72px;height:auto}
-/* de borda a borda: em Michroma a palavra mede cerca de 11,6 em, então o tamanho é a largura disponível ÷ 11,6 (até 132 px). Nunca corta, nem com texto em 160% */
-.rodape-palavra{font-family:var(--f-titulo);font-weight:400;font-size:min(calc(132px * var(--fs,1)),calc((100vw - 2 * var(--lateral) - 8px) / 11.6));line-height:.9;letter-spacing:.02em;color:var(--prata);white-space:nowrap}
+/* de borda a borda: em Michroma a palavra mede cerca de 11,6 em, então o tamanho é a largura da caixa (cqw, que já respeita o --max) ÷ 11,6. Nunca corta, nem com texto em 160% */
+.rodape-palavra{font-family:var(--f-titulo);font-weight:400;font-size:min(calc(132px * var(--fs,1)),calc((100cqw - 8px) / 11.6));line-height:.9;letter-spacing:.02em;color:var(--prata);white-space:nowrap}
 .rodape-palavra span{display:inline-block}
 .rodape-frase{font:400 calc(clamp(14px,1.4vw,18px) * var(--fs,1))/1.4 var(--f-titulo);letter-spacing:.08em;text-transform:uppercase;color:var(--metal)}
 .rodape-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(14rem * var(--fs,1))),1fr));gap:var(--e5);padding:var(--e5) 0;font-size:calc(16px * var(--fs,1));line-height:1.6;color:var(--metal)}
