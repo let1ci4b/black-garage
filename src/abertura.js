@@ -96,6 +96,7 @@ export function iniciarAbertura({ parado }) {
     desenhado = achado;
   }
 
+  const celular = () => matchMedia('(max-width: 767px)').matches;
   // cartão do celular: mostra a etiqueta ativa
   let ativaCartao = 0;
   function trocarCartao(n) {
@@ -119,6 +120,8 @@ export function iniciarAbertura({ parado }) {
     posicionar(d);
     let ativa = 0;
     for (let n = 1; n <= 6; n++) { const [s, e] = JANELAS[n]; if (p >= s && (p < e || n === 6)) ativa = n; }
+    // celular: o cartão ocupa o lugar do texto; no fim, sai para o bloco final entrar (sem sobrepor)
+    if (celular() && p >= 0.95) ativa = 0;
     trocarCartao(ativa);
   }
 
@@ -144,7 +147,7 @@ export function iniciarAbertura({ parado }) {
     tl.fromTo(et.querySelector('.etiqueta-caixa'), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.02, ease: 'power2.out', immediateRender: false }, s + 0.04);
     if (et.dataset.n !== '6') tl.to(et, { opacity: 0, duration: 0.04 }, e - 0.04);
   });
-  tl.to(final, { autoAlpha: 1, y: 0, duration: 0.1, ease: 'power2.out' }, 0.9);
+  tl.to(final, { autoAlpha: 1, y: 0, duration: 0.05, ease: 'power2.out' }, celular() ? 0.95 : 0.9);
 
   // carregamento dos quadros: depois do load, em ordem 1, meio, último e o resto
   const carregando = {};

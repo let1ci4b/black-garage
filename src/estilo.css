@@ -187,7 +187,7 @@ html.contraste .topo.solida{background:var(--preto)}
 @media (max-width:767px){
   .abertura{height:240vh}
   /* o palco cresce com o conteúdo; se ficar mais alto que a tela (texto em 160%), o JS o prende pela base (top negativo) */
-  .abertura-palco{height:auto;min-height:100svh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:space-between;padding:calc(var(--topo) + 16px) var(--lateral) var(--e3);row-gap:var(--e2)}
+  .abertura-palco{height:auto;min-height:100svh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;padding:calc(var(--topo) + 16px) var(--lateral) var(--e5);row-gap:var(--e5)} /* 28/11: texto (ou etiqueta ativa) e carro juntos, centralizados: sem o vazio embaixo */
   .abertura-texto,.abertura-final{grid-column:1;grid-row:1;align-self:start;margin-top:0;gap:var(--e2)}
   .abertura-texto .botao,.abertura-final .botao{width:100%}
   .abertura-corpo{font-size:calc(15px * var(--fs,1))}
@@ -195,7 +195,7 @@ html.contraste .topo.solida{background:var(--preto)}
   .carro{position:relative;grid-row:2;align-self:center;top:auto;left:auto;width:137vw;max-width:none;translate:-25% 0;margin-left:calc(-1 * var(--lateral))}
   .abertura-veu{display:none}
   .etiqueta-linha,.etiqueta-ancora{display:none}
-  .cartao-etiqueta{display:grid;gap:2px;grid-row:3;position:relative;z-index:2;padding:16px;background:var(--veu);border:1px solid var(--grafite-claro);border-radius:var(--r-sm);min-height:calc((13px * 1.4 + 15px * 1.35) * var(--fs,1) + 36px);align-content:center;transition:opacity .25s}
+  .cartao-etiqueta{display:grid;gap:2px;grid-row:1;grid-column:1;align-self:center;position:relative;z-index:2;padding:16px;background:var(--veu);border:1px solid var(--grafite-claro);border-radius:var(--r-sm);min-height:calc((13px * 1.4 + 15px * 1.35) * var(--fs,1) + 36px);align-content:center;transition:opacity .25s}
   .cartao-etiqueta.vazio{opacity:0}
 }
 
@@ -297,8 +297,8 @@ html:not(.js) .abertura-lista,.reduzido .abertura-lista,.abertura-parada .abertu
 .etapa-frase{color:var(--metal);max-width:40ch}
 .regua{display:none}
 @media (min-width:768px){.etapas-lista{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--e4);row-gap:var(--e6)}}
-/* computador com movimento: faixa horizontal presa ao palco, régua embaixo */
-@media (min-width:1024px){
+/* com movimento, em todas as larguras (28/11: também no celular): faixa horizontal presa ao palco, régua embaixo */
+@media all{
   html.js:not(.reduzido) .etapas-trilha{height:300vh;padding:0} /* 4 quadros maiores que a tela: a faixa sempre anda (28/11) */
   html.js:not(.reduzido) .etapas-palco{position:sticky;top:0;height:100svh;overflow:hidden}
   /* o palco começa abaixo da barra (+32 px); os quadros ficam centrados na altura que sobra, com 32 px livres até a frase e a régua */
@@ -318,6 +318,16 @@ html:not(.js) .abertura-lista,.reduzido .abertura-lista,.abertura-parada .abertu
   .regua-marca::before{content:"";position:absolute;left:50%;top:0;width:1px;height:12px;background:var(--grafite-claro);transition:background-color .25s}
   .regua-marca.ativa{color:var(--champanhe)}
   .regua-marca.ativa::before{background:var(--champanhe)}
+}
+/* celular e tablet com movimento: quadros de até 78% da tela, número, nome e frase visíveis sobre a régua */
+@media (max-width:1023px){
+  html.js:not(.reduzido) .etapas-trilha{height:260vh}
+  html.js:not(.reduzido) .etapas-lista{grid-auto-columns:min(78vw,calc((100svh - var(--topo) - 24px - 236px) * .8));column-gap:16px;padding:calc(var(--topo) + 24px) var(--lateral) 236px}
+  html.js:not(.reduzido) .etapa-texto{left:var(--lateral);right:var(--lateral);bottom:calc(96px + 24px);gap:6px}
+  html.js:not(.reduzido) .etapa-num,html.js:not(.reduzido) .etapa-nome{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+  html.js:not(.reduzido) .etapa-frase{font-size:calc(15px * var(--fs,1));color:var(--metal)}
+  html.js:not(.reduzido) .regua{bottom:96px;right:calc(var(--lateral) + 64px)} /* espaço do botão fixo de acessibilidade */
+  html.js:not(.reduzido) .regua-marca{padding-top:18px}
 }
 @media (min-width:1024px){
   html:not(.js) .etapas-lista,.reduzido .etapas-lista{grid-template-columns:repeat(4,minmax(0,1fr))}
