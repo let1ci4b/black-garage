@@ -169,7 +169,14 @@ export function iniciarAbertura({ parado }) {
         const i = ordem[proximo++];
         const img = new Image();
         img.src = `/quadros/${qual}/${String(i).padStart(3, '0')}.webp`;
-        try { await img.decode(); quadros[qual][i] = img; } catch { /* quadro que falhou: usa o vizinho */ }
+        try {
+          await img.decode();
+          // 03/12: no celular, guarda o quadro já decodificado e no tamanho da tela (ImageBitmap).
+          // Assim a rolagem não decodifica a imagem de novo a cada quadro (era o que travava).
+          quadros[qual][i] = (qual === 'mobile' && window.createImageBitmap && canvas.width > 0)
+            ? await createImageBitmap(img, { resizeWidth: canvas.width, resizeHeight: canvas.height, resizeQuality: 'high' })
+            : img;
+        } catch { if (img.complete && img.naturalWidth) quadros[qual][i] = img; /* senão usa o vizinho */ }
         prontos++;
         if (qual === conjunto) { span.style.transform = `scaleX(${prontos / total})`; desenhado = 0; desenhar(); }
       }
