@@ -13,7 +13,8 @@ const PARTES = {
   6: [null, null, [50, 52]]            // Interior · Higienização
 };
 // Faixa de progresso (p) em que cada etiqueta aparece e some. A 06 fica até o fim.
-const JANELAS = { 1: [0.10, 0.30], 2: [0.16, 0.36], 3: [0.30, 0.52], 4: [0.36, 0.58], 5: [0.52, 0.82], 6: [0.90, 1.0] };
+// 03/12: uma etiqueta de cada vez, com a mesma fatia para todas (antes se sobrepunham e passavam rápido demais para ler).
+const JANELAS = { 1: [0.12, 0.27], 2: [0.27, 0.42], 3: [0.42, 0.57], 4: [0.57, 0.71], 5: [0.71, 0.85], 6: [0.85, 1.0] };
 const QUADROS = { desktop: 95, mobile: 64 };
 
 const mistura = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -150,7 +151,7 @@ export function iniciarAbertura({ parado }) {
     tl.fromTo(et.querySelector('.etiqueta-caixa'), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.02, ease: 'power2.out', immediateRender: false }, s + 0.04);
     if (et.dataset.n !== '6') tl.to(et, { opacity: 0, duration: 0.04 }, e - 0.04);
   });
-  tl.to(final, { autoAlpha: 1, y: 0, duration: 0.05, ease: 'power2.out' }, celular() ? 0.95 : 0.9);
+  tl.to(final, { autoAlpha: 1, y: 0, duration: 0.04, ease: 'power2.out' }, 0.95);
 
   // carregamento dos quadros: depois do load, em ordem 1, meio, último e o resto
   const carregando = {};

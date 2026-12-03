@@ -145,7 +145,7 @@ html.contraste .topo.solida{background:var(--preto)}
 /* ---------- 5. SEÇÕES ---------- */
 
 /* 5.1 ABERTURA — o carro que se abre */
-.abertura{--k:min(1px, calc(100vw / 1440));--h-foto:100svh;position:relative;height:320vh;background:var(--preto)}
+.abertura{--k:min(1px, calc(100vw / 1440));--h-foto:100svh;position:relative;height:560vh;background:var(--preto)}
 .abertura-palco{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:var(--lateral) minmax(0,min(30vw,420px)) 1fr;grid-template-rows:minmax(0,1fr)}
 /* a caixa do carro tem a proporção do quadro e cobre o palco (object-fit: cover, object-position 62% 50%) */
 /* em telas mais quadradas (4:3), o recorte anda um pouco para a esquerda para o para-choque (92%) continuar na tela */
@@ -185,7 +185,7 @@ html.contraste .topo.solida{background:var(--preto)}
 
 /* celular: texto em cima, carro no meio, etiqueta ativa embaixo */
 @media (max-width:767px){
-  .abertura{height:240vh}
+  .abertura{height:480vh} /* 03/12: era 240vh; cada etiqueta fica cerca de meia tela a mais */
   /* o palco cresce com o conteúdo; se ficar mais alto que a tela (texto em 160%), o JS o prende pela base (top negativo) */
   .abertura-palco{height:auto;min-height:100svh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;padding:calc(var(--topo) + 16px) var(--lateral) var(--e5);row-gap:var(--e5)} /* 28/11: texto (ou etiqueta ativa) e carro juntos, centralizados: sem o vazio embaixo */
   .abertura-texto,.abertura-final{grid-column:1;grid-row:1;align-self:start;margin-top:0;gap:var(--e2)}
