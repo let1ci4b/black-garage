@@ -43,6 +43,7 @@ export default defineConfig({
         index: resolve(raiz, 'index.html'),
         acessibilidade: resolve(raiz, 'acessibilidade.html'),
         privacidade: resolve(raiz, 'privacidade.html'),
+        bio: resolve(raiz, 'bio.html'),
         404: resolve(raiz, '404.html')
       }
     }
