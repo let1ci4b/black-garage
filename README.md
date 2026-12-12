@@ -35,7 +35,7 @@ Em cima, a versão com movimento reduzido. Embaixo, a mesma tela com animação,
 | **Tipo** | Site Cinematográfico, uma página (nível 3) |
 | **Público** | Donos de carro que procuram polimento, vitrificação, película de proteção e higienização |
 | **Versão** | 1.1 · novembro de 2026 |
-| **Feito por** | [Letícia Beatriz](https://portfolio-85x.pages.dev/) |
+| **Feito por** | [Letícia Beatriz](https://leticiabeatriz.dev.br/) |
 
 ## Destaques
 
@@ -145,4 +145,4 @@ Cada mudança enviada para o GitHub vai para o ar sozinha. Enquanto o exemplo es
 
 Design, código e conteúdo: Letícia Beatriz. Fontes Michroma e Montserrat, ambas com a SIL Open Font License. Imagens e vídeo da abertura gerados por IA pela Letícia e retocados (emblemas e logos apagados): são ilustrativos, não mostram um carro ou trabalho real.
 
-<div align="center"><sub>Exemplo fictício de portfólio · Feito com acessibilidade desde o começo · <a href="https://portfolio-85x.pages.dev/">Letícia Beatriz</a></sub></div>
+<div align="center"><sub>Exemplo fictício de portfólio · Feito com acessibilidade desde o começo · <a href="https://leticiabeatriz.dev.br/">Letícia Beatriz</a></sub></div>
